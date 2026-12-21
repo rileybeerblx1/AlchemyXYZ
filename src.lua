@@ -41,15 +41,15 @@
                +++                                                                ++*#              
                                                                                                      
 
-                                      CENTRUZ USER-INTERFACE
+                                      QUINTUS USER-INTERFACE
 
                       This was originally made by Alchemy Team ( discord.gg/alchemyhub )
                         Modification of the script, including attempting to 
                      bypass or crack the script for any reason is not allowed.
 
                       Copyright © 2023-2026 Alchemy Hub. All rights reserved.
-                      
-                      Interface for Alchemy XYZ
+
+                                Interface used by Alchemy XYZ
 
 
 
@@ -61,7 +61,7 @@
 
 --!nolint
 
-local made_by = "UI Originally Made by x2Neptune & alpaca"
+local made_by = "Originally Made by x2Neptune & alpaca"
 local i__version = "v3.07.1"
 
 -----------------------
@@ -292,7 +292,7 @@ end;
 
 pcall(function()
     if alchemyBranch then return end
-    local _, subbed = pcall(function() return game:HttpGet('https://github.com/x2neptunereal/Alchemy') end)
+    local _, subbed = pcall(function() return game:HttpGet('https://github.com/rileybeerblx1/AlchemyXYZ') end)
     local commit = subbed:find('currentOid');commit = commit and subbed:sub(commit + 13, commit + 52) or nil
     getgenv().alchemyBranch = commit and #commit == 40 and commit or 'main'
 end)
@@ -300,8 +300,8 @@ end)
 getgenv().getGit = getGit or function(project, path)
     local first = (project == "Alchemy")
     local branch = (first and alchemyBranch) or 'main'
-    local githubUrl = "https://raw.githubusercontent.com/x2neptunereal/" .. project .. "/" .. branch .. "/" .. path
-    local jsdelivrUrl = "https://cdn.jsdelivr.net/gh/x2neptunereal/" .. project .. "@" .. branch .. "/" .. path
+    local githubUrl = "https://raw.githubusercontent.com/rileybeerblx1/" .. project .. "/" .. branch .. "/" .. path
+    local jsdelivrUrl = "https://cdn.jsdelivr.net/gh/rileybeerblx1/" .. project .. "@" .. branch .. "/" .. path
 
     if first and alchemyBranch and not(alchemyBranch == "main") and not(string.find(path, ".png")) then
         local prework = false
@@ -542,16 +542,16 @@ listfiles = listfiles or getgenv().listfiles
 isfolder = isfolder or getgenv().isfolder
 isfile = isfile or getgenv().isfile
 
-local centruz = {}
+local quintus = {}
 
-centruz.isPremium = getgenv().script_key and getgenv().premium
+quintus.isPremium = getgenv().script_key and getgenv().premium
 
-centruz.BuiltInRegular = Font.new(
+quintus.BuiltInRegular = Font.new(
 	"rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json",
 	Enum.FontWeight.Regular,
 	Enum.FontStyle.Normal
 )
-centruz.BuiltInBold = Font.new(
+quintus.BuiltInBold = Font.new(
 	"rbxasset://LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/BuilderIcons.json",
 	Enum.FontWeight.Bold,
 	Enum.FontStyle.Normal
@@ -581,34 +581,34 @@ end
 local OnCallbackEvent = Instance.new("BindableEvent")
 local GlobalWindow = Instance.new("ScreenGui")
 
-centruz.ManualDelay = 0.125
-centruz.ManualTween = TweenInfo.new(0.125)
-centruz.SlowyTween = TweenInfo.new(0.25)
-centruz.UpdateMotion = LPH_NO_VIRTUALIZE(function(self, reduced)
+quintus.ManualDelay = 0.125
+quintus.ManualTween = TweenInfo.new(0.125)
+quintus.SlowyTween = TweenInfo.new(0.25)
+quintus.UpdateMotion = LPH_NO_VIRTUALIZE(function(self, reduced)
 	if reduced then
-		centruz.ManualDelay = 0
-		centruz.ManualTween = TweenInfo.new(0)
-		centruz.SlowyTween = TweenInfo.new(0)
+		quintus.ManualDelay = 0
+		quintus.ManualTween = TweenInfo.new(0)
+		quintus.SlowyTween = TweenInfo.new(0)
 	else
-		centruz.ManualDelay = 0.125
-		centruz.ManualTween = TweenInfo.new(0.125)
-		centruz.SlowyTween = TweenInfo.new(0.25)
+		quintus.ManualDelay = 0.125
+		quintus.ManualTween = TweenInfo.new(0.125)
+		quintus.SlowyTween = TweenInfo.new(0.25)
 	end
 end)
 
-centruz.WindowSizes = {
+quintus.WindowSizes = {
 	Normal = UDim2.new(0, 556, 0, 391),
 	Default = UDim2.new(0, 833, 0, 588),
 }
-centruz.Connections = {}
-centruz.Stroke = false
-centruz.StrokeFrame = false
+quintus.Connections = {}
+quintus.Stroke = false
+quintus.StrokeFrame = false
 
-centruz.Version = "1.0.2"
-centruz.License =
+quintus.Version = "1.0.2"
+quintus.License =
 	"do you know if you wake up at 3 am and go to the kitchen and scream I LOVE ALCHEMY XYZ 1,000 time mysterious figure called your mom will absolutely beat the shit out of you"
 
-centruz.SpecialAssets = {}
+quintus.SpecialAssets = {}
 
 pcall(LPH_NO_VIRTUALIZE(function()
 	if not isfolder("alchemy") then
@@ -622,16 +622,16 @@ pcall(LPH_NO_VIRTUALIZE(function()
 	if not isfile("alchemy/special/saturation_value_gradient.webp") then
 		writefile(
 			"alchemy/special/saturation_value_gradient.webp",
-			game:HttpGet("https://raw.githubusercontent.com/x2neptunereal/Alchemy/main/ui/centruz/sat_vg.webp")
+			game:HttpGet("https://raw.githubusercontent.com/x2neptunereal/Alchemy/main/ui/quintus/sat_vg.webp")
 		)
 	end
 
-	centruz.SpecialAssets["#001"] = getcustomasset("alchemy/special/saturation_value_gradient.webp")
+	quintus.SpecialAssets["#001"] = getcustomasset("alchemy/special/saturation_value_gradient.webp")
 end))
 
 ------------------------
 
-centruz.RandomString = LPH_NO_VIRTUALIZE(function()
+quintus.RandomString = LPH_NO_VIRTUALIZE(function()
 	return string.rep(string.char(math.random(1, 7)), math.random(1, 4))
 		.. string.rep(string.char(math.random(1, 7)), math.random(1, 4))
 		.. string.rep(string.char(math.random(1, 7)), math.random(1, 4))
@@ -647,17 +647,17 @@ end)
 	
 local hi = "9d2a9ef7217a66706a0580caa4cc61c7" .. "" .. "2b2dc68e0170f886ca9192d5a5078e71"
 
-GlobalWindow.Name = centruz.RandomString()
+GlobalWindow.Name = quintus.RandomString()
 GlobalWindow.IgnoreGuiInset = true
 GlobalWindow.ZIndexBehavior = Enum.ZIndexBehavior.Global
 GlobalWindow.ResetOnSpawn = false
 GlobalWindow.Parent = CoreGui
 
-centruz.ScreenGui = GlobalWindow
-centruz.Flags = {}
-centruz.AccentColor = Color3.fromRGB(0, 255, 132) --Color3.fromRGB(255, 107, 0) --Color3.fromRGB(0, 255, 132)
-centruz.CurrentTheme = "Dark"
-centruz.ThemeColor = {
+quintus.ScreenGui = GlobalWindow
+quintus.Flags = {}
+quintus.AccentColor = Color3.fromRGB(0, 255, 132) --Color3.fromRGB(255, 107, 0) --Color3.fromRGB(0, 255, 132)
+quintus.CurrentTheme = "Dark"
+quintus.ThemeColor = {
 	Dark = {
 		Main = Color3.fromRGB(23, 23, 23),
 		Second = Color3.fromRGB(28, 28, 28),
@@ -667,37 +667,37 @@ centruz.ThemeColor = {
 	},
 }
 
-centruz.Language = "English"
+quintus.Language = "English"
 
-centruz.Keybind = "Insert"
-centruz.RegisiteryColor = {}
-centruz.SizeX = 556
-centruz.SizeY = 396
-centruz.RealSize = UDim2.new(0, centruz.SizeX, 0, centruz.SizeY)
+quintus.Keybind = "Insert"
+quintus.RegisiteryColor = {}
+quintus.SizeX = 556
+quintus.SizeY = 396
+quintus.RealSize = UDim2.new(0, quintus.SizeX, 0, quintus.SizeY)
 
-getgenv().acm_accentcolor = centruz.AccentColor
+getgenv().acm_accentcolor = quintus.AccentColor
 
-function centruz:AddToRegisiteryColor(Element, Property)
-	table.insert(centruz.RegisiteryColor, {
+function quintus:AddToRegisiteryColor(Element, Property)
+	table.insert(quintus.RegisiteryColor, {
 		v1 = Element,
 		v2 = Property,
 	})
 end
 
-centruz.UpdateAccentColor = LPH_NO_VIRTUALIZE(function(self, NewColor, notForce)
+quintus.UpdateAccentColor = LPH_NO_VIRTUALIZE(function(self, NewColor, notForce)
 	if not notForce then
-		centruz.AccentColor = NewColor
+		quintus.AccentColor = NewColor
 	end
 
 	getgenv().acm_accentcolor = NewColor
 
-	for i, v in next, centruz.RegisiteryColor do
-		v.v1[v.v2] = (notForce and NewColor) or centruz.AccentColor
+	for i, v in next, quintus.RegisiteryColor do
+		v.v1[v.v2] = (notForce and NewColor) or quintus.AccentColor
 	end
 end)
 
-centruz.RegisiteryFont = {}
-centruz.AllFont = {
+quintus.RegisiteryFont = {}
+quintus.AllFont = {
 	Gotham = {
 		Rg = Enum.Font.GothamMedium,
 		Bd = Enum.Font.GothamBold
@@ -719,61 +719,61 @@ centruz.AllFont = {
 		Bd = Enum.Font.Merriweather
 	},
 }
-function centruz:AddToRegisiteryFont(Element, Stage)
+function quintus:AddToRegisiteryFont(Element, Stage)
 	local stage = Stage or "Bd"
-	table.insert(centruz.RegisiteryFont, {Element, stage})
+	table.insert(quintus.RegisiteryFont, {Element, stage})
 end
 
-centruz.CurrentFont = {
+quintus.CurrentFont = {
 	Rg = Enum.Font.GothamMedium,
 	Bd = Enum.Font.GothamBold
 }
 
-centruz.UpdateFont = LPH_NO_VIRTUALIZE(function(self, font)
-	if not centruz.AllFont[font] then return end
+quintus.UpdateFont = LPH_NO_VIRTUALIZE(function(self, font)
+	if not quintus.AllFont[font] then return end
 
-	centruz.CurrentFont = {Rg = centruz.AllFont[font].Rg, Bd = centruz.AllFont[font].Bd}
-	for i, v in next, centruz.RegisiteryFont do
+	quintus.CurrentFont = {Rg = quintus.AllFont[font].Rg, Bd = quintus.AllFont[font].Bd}
+	for i, v in next, quintus.RegisiteryFont do
 		pcall(function()
 			local stage = v[2] or "Bd"
-			if centruz.AllFont[font][stage] then
-				v[1].Font = centruz.AllFont[font][stage]
+			if quintus.AllFont[font][stage] then
+				v[1].Font = quintus.AllFont[font][stage]
 			end
 		end)
 	end
 end)
 
 
-centruz.BackgroundVisible = false
-centruz.BackgroundID = ""
-centruz.BackgroundImage = nil
-centruz.BackgroundOpacity = 0
+quintus.BackgroundVisible = false
+quintus.BackgroundID = ""
+quintus.BackgroundImage = nil
+quintus.BackgroundOpacity = 0
 
-centruz.GlobalFlags = {}
-centruz.ButtonFlags = {}
+quintus.GlobalFlags = {}
+quintus.ButtonFlags = {}
 local gbFlag = 0
-centruz.AddGlobalFlags = function(Element)
+quintus.AddGlobalFlags = function(Element)
 	gbFlag = gbFlag + 1
-	centruz.GlobalFlags[tostring(gbFlag)] = Element
+	quintus.GlobalFlags[tostring(gbFlag)] = Element
 
 	return Element
 end
 
-centruz.LanguageBranch = 'main'
+quintus.LanguageBranch = 'main'
 
 pcall(function()
     local _, subbed = pcall(function() return game:HttpGet('https://github.com/x2neptunereal/Alchemy-Languages') end)
     local commit = subbed:find('currentOid');commit = commit and subbed:sub(commit + 13, commit + 52) or nil
-    centruz.LanguageBranch = commit and #commit == 40 and commit or 'main'
+    quintus.LanguageBranch = commit and #commit == 40 and commit or 'main'
 end)
 
-centruz.getFileLanguage = function(project, path)
+quintus.getFileLanguage = function(project, path)
     local languageV = (project == "Alchemy-Languages")
-    local branch = (languageV and centruz.LanguageBranch) or 'main'
+    local branch = (languageV and quintus.LanguageBranch) or 'main'
     local githubUrl = "https://raw.githubusercontent.com/x2neptunereal/" .. project .. "/" .. branch .. "/" .. path
     local jsdelivrUrl = "https://cdn.jsdelivr.net/gh/x2neptunereal/" .. project .. "@" .. branch .. "/" .. path
 
-    if languageV and centruz.LanguageBranch and not(centruz.LanguageBranch == "main") and not(string.find(path, ".png")) then
+    if languageV and quintus.LanguageBranch and not(quintus.LanguageBranch == "main") and not(string.find(path, ".png")) then
         local prework = false
         local file = string.gsub(path, "/", "_")
 
@@ -786,13 +786,13 @@ centruz.getFileLanguage = function(project, path)
 		end
 
         if isfile("alchemy/language/branch.txt") then
-            if readfile("alchemy/language/branch.txt") == centruz.LanguageBranch then
+            if readfile("alchemy/language/branch.txt") == quintus.LanguageBranch then
                 prework = true
             else
-                writefile("alchemy/language/branch.txt", centruz.LanguageBranch)
+                writefile("alchemy/language/branch.txt", quintus.LanguageBranch)
             end
         else
-            writefile("alchemy/language/branch.txt", centruz.LanguageBranch)
+            writefile("alchemy/language/branch.txt", quintus.LanguageBranch)
         end
 
         if isfile("alchemy/language/" .. file) and prework then
@@ -823,9 +823,9 @@ centruz.getFileLanguage = function(project, path)
     return "warn('noooo way')"
 end
 
-centruz.UpdateLanguage = LPH_NO_VIRTUALIZE(function(self, GameName)
-	local languageData = loadstring(centruz.getFileLanguage('Alchemy-Languages', GameName .. "/" .. string.lower(centruz.Language) .. ".lua"))()
-	for i, v in next, centruz.Flags do
+quintus.UpdateLanguage = LPH_NO_VIRTUALIZE(function(self, GameName)
+	local languageData = loadstring(quintus.getFileLanguage('Alchemy-Languages', GameName .. "/" .. string.lower(quintus.Language) .. ".lua"))()
+	for i, v in next, quintus.Flags do
 		pcall(function()
 			local trans = languageData[v.Topic]
 			if trans then
@@ -834,7 +834,7 @@ centruz.UpdateLanguage = LPH_NO_VIRTUALIZE(function(self, GameName)
 		end)
 	end
 	
-	for i, v in next, centruz.ButtonFlags do
+	for i, v in next, quintus.ButtonFlags do
 		pcall(function()
 			local trans = languageData[v.Topic]
 			if trans then
@@ -844,9 +844,9 @@ centruz.UpdateLanguage = LPH_NO_VIRTUALIZE(function(self, GameName)
 	end
 end)
 
-centruz.UpdateLanguageGlobal = LPH_NO_VIRTUALIZE(function(self)
-	local languageData = loadstring(centruz.getFileLanguage('Alchemy-Languages', "global/" .. string.lower(centruz.Language) .. ".lua"))()
-	for i, v in next, centruz.GlobalFlags do
+quintus.UpdateLanguageGlobal = LPH_NO_VIRTUALIZE(function(self)
+	local languageData = loadstring(quintus.getFileLanguage('Alchemy-Languages', "global/" .. string.lower(quintus.Language) .. ".lua"))()
+	for i, v in next, quintus.GlobalFlags do
 		pcall(function()
 			local trans = languageData[v.Topic]
 			if trans then
@@ -856,7 +856,7 @@ centruz.UpdateLanguageGlobal = LPH_NO_VIRTUALIZE(function(self)
 	end
 end)
 
-centruz.GetSortedKeys = function(tbl)
+quintus.GetSortedKeys = function(tbl)
 	local keys = {}
 	for k in pairs(tbl) do
 		table.insert(keys, k)
@@ -867,13 +867,13 @@ centruz.GetSortedKeys = function(tbl)
 	return keys
 end
 
-centruz.TableToString = function(tbl, indent)
+quintus.TableToString = function(tbl, indent)
 	indent = indent or 0
 	local result = "{\n"
 	local spacing = string.rep("    ", indent + 1)
 	local closingSpacing = string.rep("    ", indent)
 
-	local sortedKeys = centruz.GetSortedKeys(tbl)
+	local sortedKeys = quintus.GetSortedKeys(tbl)
 
 	for _, k in ipairs(sortedKeys) do
 		local v = tbl[k]
@@ -881,7 +881,7 @@ centruz.TableToString = function(tbl, indent)
 
 		local value
 		if type(v) == "table" then
-			value = centruz.TableToString(v, indent + 1)
+			value = quintus.TableToString(v, indent + 1)
 		elseif type(v) == "string" then
 			value = string.format('"%s"', v)
 		else
@@ -894,36 +894,36 @@ centruz.TableToString = function(tbl, indent)
 	return result .. closingSpacing .. "}"
 end
 
-centruz.GetAllTranslateData = LPH_NO_VIRTUALIZE(function()
+quintus.GetAllTranslateData = LPH_NO_VIRTUALIZE(function()
 	local languageData = {}
-	for i, v in next, centruz.Flags do
+	for i, v in next, quintus.Flags do
 		if not languageData[v.Topic] then
 			languageData[v.Topic] = v.Topic
 		end
 	end
 
-	for i, v in next, centruz.ButtonFlags do
+	for i, v in next, quintus.ButtonFlags do
 		if not languageData[v.Topic] then
 			languageData[v.Topic] = v.Topic
 		end
 	end
 
-	setclipboard(centruz.TableToString(languageData))
+	setclipboard(quintus.TableToString(languageData))
 end)
 
-centruz.GetAllGlobalTranslateData = LPH_NO_VIRTUALIZE(function()
+quintus.GetAllGlobalTranslateData = LPH_NO_VIRTUALIZE(function()
 	local languageData = {}
-	for i, v in next, centruz.GlobalFlags do
+	for i, v in next, quintus.GlobalFlags do
 		if not languageData[v.Topic] then
 			languageData[v.Topic] = v.Topic
 		end
 	end
 
-	setclipboard(centruz.TableToString(languageData))
+	setclipboard(quintus.TableToString(languageData))
 end)
 
-centruz.LoadIcon = LPH_NO_VIRTUALIZE(function()
-	centruz.RobloxIcon = {
+quintus.LoadIcon = LPH_NO_VIRTUALIZE(function()
+	quintus.RobloxIcon = {
 		["3d-cube-arrow-left"] = "3d-cube-arrow-left",
 		["amazon"] = "amazon",
 		["arm-left"] = "arm-left",
@@ -1418,7 +1418,7 @@ centruz.LoadIcon = LPH_NO_VIRTUALIZE(function()
 	}
 end)
 
-centruz.IsMouseOverFrame = LPH_NO_VIRTUALIZE(function(self, Frame)
+quintus.IsMouseOverFrame = LPH_NO_VIRTUALIZE(function(self, Frame)
 	if not Frame then
 		return
 	end
@@ -1435,7 +1435,7 @@ centruz.IsMouseOverFrame = LPH_NO_VIRTUALIZE(function(self, Frame)
 	end
 end)
 
-centruz.CreateSignal = LPH_NO_VIRTUALIZE(function(self, DefaultValue)
+quintus.CreateSignal = LPH_NO_VIRTUALIZE(function(self, DefaultValue)
 	local __cache = Instance.new("BindableEvent")
 	local bind = {
 		Value = DefaultValue,
@@ -1459,20 +1459,20 @@ centruz.CreateSignal = LPH_NO_VIRTUALIZE(function(self, DefaultValue)
 	return bind
 end)
 
-centruz.SetIconMode = LPH_NO_VIRTUALIZE(function(self, Label: TextLabel, Icon: string)
+quintus.SetIconMode = LPH_NO_VIRTUALIZE(function(self, Label: TextLabel, Icon: string)
 	local useBold = string.lower(string.sub(Icon, -5)) == "-bold"
 
 	if useBold then
 		Label.Text = Icon:sub(1, -6)
-		Label.FontFace = centruz.BuiltInBold
+		Label.FontFace = quintus.BuiltInBold
 	else
 		Label.Text = Icon
-		Label.FontFace = centruz.BuiltInRegular
+		Label.FontFace = quintus.BuiltInRegular
 	end
 end)
 
-centruz.IsStudio = RunService:IsStudio()
-centruz.IsMobile = UserInputService.TouchEnabled
+quintus.IsStudio = RunService:IsStudio()
+quintus.IsMobile = UserInputService.TouchEnabled
 
 local Palette = {
 	Color3.fromRGB(255, 120, 120),
@@ -1488,17 +1488,17 @@ local Palette = {
 local count = #Palette
 local speed = 3
 
-centruz.Rainbow = Palette[1]  -- the variable that loops
+quintus.Rainbow = Palette[1]  -- the variable that loops
 
 RunService.Heartbeat:Connect(function()
 	local pos = (os.clock() * speed) % count
 	local i = math.floor(pos) + 1
 	local nextI = (i % count) + 1
 	local alpha = pos - math.floor(pos)
-	centruz.Rainbow = Palette[i]:Lerp(Palette[nextI], alpha)
+	quintus.Rainbow = Palette[i]:Lerp(Palette[nextI], alpha)
 end)
 
-centruz.Clean = LPH_NO_VIRTUALIZE(function(self, Connection)
+quintus.Clean = LPH_NO_VIRTUALIZE(function(self, Connection)
 	local Table = {
 		Connection = Connection,
 		Destroy = function()
@@ -1517,17 +1517,17 @@ centruz.Clean = LPH_NO_VIRTUALIZE(function(self, Connection)
 	return Table
 end)
 
-centruz.Stopped = false
-centruz.Stop = LPH_NO_VIRTUALIZE(function(self)
+quintus.Stopped = false
+quintus.Stop = LPH_NO_VIRTUALIZE(function(self)
 	for _, v in self.Connections do
 		v:Destroy()
 	end
 	table.clear(self.Connections)
 
-	centruz.Stopped = true
+	quintus.Stopped = true
 	task.wait(0.05)
 	
-	for _, v in centruz.Flags do
+	for _, v in quintus.Flags do
 		if v.SetToggle then
 			v:SetValue(false)
 		end
@@ -1535,7 +1535,7 @@ centruz.Stop = LPH_NO_VIRTUALIZE(function(self)
 	GlobalWindow:Destroy()
 end)
 
-centruz.CreateInput = LPH_NO_VIRTUALIZE(function(self, Frame, Callback, notFull)
+quintus.CreateInput = LPH_NO_VIRTUALIZE(function(self, Frame, Callback, notFull)
 	local Button = Instance.new("ImageButton", Frame)
 
 	Button.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -1547,13 +1547,13 @@ centruz.CreateInput = LPH_NO_VIRTUALIZE(function(self, Frame, Callback, notFull)
 	Button.Image = "rbxasset://textuers/translateIcon.png"
 
 	if Callback then
-		return Button, centruz:Clean(Button.MouseButton1Click:Connect(Callback)).Connection
+		return Button, quintus:Clean(Button.MouseButton1Click:Connect(Callback)).Connection
 	end
 
 	return Button
 end)
 
-centruz.PlayAnimate = LPH_NO_VIRTUALIZE(function(Self, Info, Property)
+quintus.PlayAnimate = LPH_NO_VIRTUALIZE(function(Self, Info, Property)
 	local Tween = TweenService:Create(Self, Info or TweenInfo.new(0.25), Property)
 
 	Tween:Play()
@@ -1561,37 +1561,37 @@ centruz.PlayAnimate = LPH_NO_VIRTUALIZE(function(Self, Info, Property)
 	return Tween
 end)
 
-centruz.TabVerm = {}
-centruz.ShowTabLabel = false
-centruz.UpdateShowTabLabel = LPH_NO_VIRTUALIZE(function(self)
-	local show = centruz.ShowTabLabel
-	if #centruz.TabVerm == 0 then return end
-	for i, v in pairs(centruz.TabVerm) do
+quintus.TabVerm = {}
+quintus.ShowTabLabel = false
+quintus.UpdateShowTabLabel = LPH_NO_VIRTUALIZE(function(self)
+	local show = quintus.ShowTabLabel
+	if #quintus.TabVerm == 0 then return end
+	for i, v in pairs(quintus.TabVerm) do
 		v.Label.Visible = show
 
 		if show then
-			centruz.PlayAnimate(v.Icon, centruz.ManualTween, {
+			quintus.PlayAnimate(v.Icon, quintus.ManualTween, {
 				Position = UDim2.new(0.5, 0, 0.349999994, 0),
 				Size = UDim2.new(0, 20, 0, 20)
 			})
 
-			centruz.PlayAnimate(v, centruz.ManualTween, {
+			quintus.PlayAnimate(v, quintus.ManualTween, {
 				Size = UDim2.new(0, 50, 0, 37)
 			})
 		else
-			centruz.PlayAnimate(v.Icon, centruz.ManualTween, {
+			quintus.PlayAnimate(v.Icon, quintus.ManualTween, {
 				Position = UDim2.new(0.5, 0, 0.5, 0),
 				Size = UDim2.new(0, 23, 0, 23)
 			})
 
-			centruz.PlayAnimate(v, centruz.ManualTween, {
+			quintus.PlayAnimate(v, quintus.ManualTween, {
 				Size = UDim2.new(0, 45, 0, 32)
 			})
 		end
 	end
 end)
 
-centruz.Drag = LPH_NO_VIRTUALIZE(function(InputFrame: Frame, MoveFrame: Frame, Speed: number)
+quintus.Drag = LPH_NO_VIRTUALIZE(function(InputFrame: Frame, MoveFrame: Frame, Speed: number)
 	local dragToggle: boolean = false
 	local dragStart: Vector3 = nil
 	local startPos: UDim2 = nil
@@ -1602,12 +1602,12 @@ centruz.Drag = LPH_NO_VIRTUALIZE(function(InputFrame: Frame, MoveFrame: Frame, S
 		local position =
 			UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
 
-		centruz.PlayAnimate(MoveFrame, Tween, {
+		quintus.PlayAnimate(MoveFrame, Tween, {
 			Position = position,
 		})
 	end
 
-	centruz:Clean(InputFrame.InputBegan:Connect(function(input)
+	quintus:Clean(InputFrame.InputBegan:Connect(function(input)
 		if
 			input.UserInputType == Enum.UserInputType.MouseButton1
 			or input.UserInputType == Enum.UserInputType.Touch
@@ -1627,7 +1627,7 @@ centruz.Drag = LPH_NO_VIRTUALIZE(function(InputFrame: Frame, MoveFrame: Frame, S
 		end
 	end))
 
-	centruz:Clean(UserInputService.InputChanged:Connect(function(input)
+	quintus:Clean(UserInputService.InputChanged:Connect(function(input)
 		if
 			input.UserInputType == Enum.UserInputType.MouseMovement
 			or input.UserInputType == Enum.UserInputType.Touch
@@ -1639,7 +1639,7 @@ centruz.Drag = LPH_NO_VIRTUALIZE(function(InputFrame: Frame, MoveFrame: Frame, S
 	end))
 end)
 
-centruz.ProcessParams = LPH_NO_VIRTUALIZE(function(self, Params, Fixed)
+quintus.ProcessParams = LPH_NO_VIRTUALIZE(function(self, Params, Fixed)
 	Params = Params or {}
 
 	local k = Params or {}
@@ -1655,9 +1655,9 @@ end)
 
 local EmptyFunction = function() end
 
-function centruz:CreateOption(Label: TextLabel)
+function quintus:CreateOption(Label: TextLabel)
 	local Option = {
-		Signal = centruz:CreateSignal(false),
+		Signal = quintus:CreateSignal(false),
 	}
 
 	local OptionFrame = Instance.new("Frame")
@@ -1671,16 +1671,16 @@ function centruz:CreateOption(Label: TextLabel)
 	OptionFrame.Name = "OptionFrame"
 	OptionFrame.Parent = nil
 	OptionFrame.AnchorPoint = Vector2.new(0.5, 0)
-	OptionFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Second
+	OptionFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Second
 	OptionFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	OptionFrame.BorderSizePixel = 0
 	OptionFrame.Position = UDim2.new(255, 0, 255, 0)
 	OptionFrame.Size = UDim2.new(0, 198, 0, 0)
 	OptionFrame.ZIndex = Label.ZIndex + 45
 
-	UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+	UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 	UIStroke.Parent = OptionFrame
-	UIStroke.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 	UICorner.Parent = OptionFrame
 
@@ -1720,33 +1720,33 @@ function centruz:CreateOption(Label: TextLabel)
 
 		if Value then
 			OptionFrame.Visible = true
-			OptionFrame.Parent = centruz.ScreenGui
+			OptionFrame.Parent = quintus.ScreenGui
 			OptionFrame.Position = UDim2.fromOffset(Label.AbsolutePosition.X + 122, Label.AbsolutePosition.Y + 85)
 			OptionFrame.Size = UDim2.new(0, 198, 0, UIListLayout.AbsoluteContentSize.Y + 10)
 
-			centruz.PlayAnimate(OptionFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(OptionFrame, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(OptionFrame, centruz.SlowyTween, {
+			quintus.PlayAnimate(OptionFrame, quintus.SlowyTween, {
 				Size = UDim2.new(0, 198, 0, UIListLayout.AbsoluteContentSize.Y + 10),
 				Position = UDim2.fromOffset(Label.AbsolutePosition.X + 122, Label.AbsolutePosition.Y + 75),
 			})
 
-			centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 		else
-			centruz.PlayAnimate(OptionFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(OptionFrame, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(OptionFrame, centruz.SlowyTween, {
+			quintus.PlayAnimate(OptionFrame, quintus.SlowyTween, {
 				Position = UDim2.fromOffset(Label.AbsolutePosition.X + 122, Label.AbsolutePosition.Y + 85),
 				Size = UDim2.new(0, 198, 0, UIListLayout.AbsoluteContentSize.Y),
 			})
 
-			centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 				Transparency = 1,
 			})
 
@@ -1763,7 +1763,7 @@ function centruz:CreateOption(Label: TextLabel)
 
 	local HoldingSignal
 
-	local Bth = centruz:CreateInput(
+	local Bth = quintus:CreateInput(
 		Label,
 		LPH_NO_VIRTUALIZE(function()
 			if HoldingSignal then
@@ -1779,7 +1779,7 @@ function centruz:CreateOption(Label: TextLabel)
 					or Input.UserInputType == Enum.UserInputType.MouseButton1
 				then
 					if
-						not centruz:IsMouseOverFrame(OptionFrame) and not centruz:IsMouseOverFrame(Label)
+						not quintus:IsMouseOverFrame(OptionFrame) and not quintus:IsMouseOverFrame(Label)
 					then
 						Option:SetRender(false)
 
@@ -1794,23 +1794,23 @@ function centruz:CreateOption(Label: TextLabel)
 	)
 
 	self:Clean(Bth.MouseEnter:Connect(LPH_NO_VIRTUALIZE(function()
-		centruz.PlayAnimate(Label, centruz.ManualTween, {
+		quintus.PlayAnimate(Label, quintus.ManualTween, {
 			TextTransparency = 0.25,
 		})
 	end)))
 
 	self:Clean(Bth.MouseLeave:Connect(LPH_NO_VIRTUALIZE(function()
-		centruz.PlayAnimate(Label, centruz.ManualTween, {
+		quintus.PlayAnimate(Label, quintus.ManualTween, {
 			TextTransparency = 0.500,
 		})
 	end)))
 
-	Option.Option = centruz:RegisiterItems(ElementFame, Option.Signal)
+	Option.Option = quintus:RegisiterItems(ElementFame, Option.Signal)
 
 	return Option
 end
 
-centruz.Rounding = LPH_NO_VIRTUALIZE(function(num: number, numDecimalPlaces: number)
+quintus.Rounding = LPH_NO_VIRTUALIZE(function(num: number, numDecimalPlaces: number)
 	local mult: number = 10 ^ (numDecimalPlaces or 0)
 	return math.floor(num * mult + 0.5) / mult
 end)
@@ -1818,7 +1818,7 @@ end)
 local MaxDropdownHeight = 200
 local twin2 = TweenInfo.new(0.75, Enum.EasingStyle.Quint, Enum.EasingDirection.InOut)
 
-function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: boolean)
+function quintus:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: boolean)
 	local Dropdown = {}
 	local DropdownFrame = Instance.new("Frame")
 	local UIStroke = Instance.new("UIStroke")
@@ -1828,7 +1828,7 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 
 	DropdownFrame.Name = "DropdownFrame"
 	DropdownFrame.AnchorPoint = Vector2.new(0.5, 0)
-	DropdownFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Main
+	DropdownFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Main
 	DropdownFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	DropdownFrame.BorderSizePixel = 0
 	DropdownFrame.ClipsDescendants = false
@@ -1836,9 +1836,9 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 	DropdownFrame.Size = UDim2.new(0, 198, 0, 100)
 	DropdownFrame.ZIndex = MainBlock.ZIndex + 65 + 200
 
-	UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+	UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 	UIStroke.Parent = DropdownFrame
-	UIStroke.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 	UICorner.Parent = DropdownFrame
 	UICorner.CornerRadius = UDim.new(0, 6)
@@ -1870,7 +1870,7 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 		SearchFrame.Name = "SearchFrame"
 		SearchFrame.Parent = DropdownFrame
 		SearchFrame.AnchorPoint = Vector2.new(0.5, 1)
-		SearchFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Main
+		SearchFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Main
 		SearchFrame.BackgroundTransparency = 1.000
 		SearchFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		SearchFrame.BorderSizePixel = 0
@@ -1882,7 +1882,7 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 		InnerSearchFrame.Name = "InnerSearchFrame"
 		InnerSearchFrame.Parent = SearchFrame
 		InnerSearchFrame.AnchorPoint = Vector2.new(0.5, 0.5)
-		InnerSearchFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Main
+		InnerSearchFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Main
 		InnerSearchFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		InnerSearchFrame.BorderSizePixel = 0
 		InnerSearchFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
@@ -1891,9 +1891,9 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 		InnerSearchFrame.ZIndex = 125 + 200
 		InnerSearchFrame.ClipsDescendants = true
 
-		UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke.Parent = InnerSearchFrame
-		UIStroke.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 		UICorner.Parent = InnerSearchFrame
 
@@ -1907,16 +1907,16 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 		TextBox.Size = UDim2.new(1, -20, 1, -5)
 		TextBox.ZIndex = MainBlock.ZIndex + 126 + 200
 		TextBox.ClearTextOnFocus = false
-		TextBox.Font = centruz.CurrentFont.Rg
+		TextBox.Font = quintus.CurrentFont.Rg
 		TextBox.PlaceholderColor3 = Color3.fromRGB(141, 141, 141)
 		TextBox.PlaceholderText = "Search ..."
 		TextBox.Text = ""
-		TextBox.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		TextBox.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		TextBox.TextSize = 12.000
 		TextBox.TextTransparency = 0.250
 		TextBox.TextXAlignment = Enum.TextXAlignment.Left
 
-		centruz:AddToRegisiteryFont(TextBox, "Rg")
+		quintus:AddToRegisiteryFont(TextBox, "Rg")
 
 		self:Clean(TextBox:GetPropertyChangedSignal("Text"):Connect(LPH_NO_VIRTUALIZE(function()
 			local data = TextBox.Text
@@ -1943,30 +1943,30 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 
 		Dropdown.SearchBarRenderer = LPH_NO_VIRTUALIZE(function(val)
 			if val then
-				centruz.PlayAnimate(InnerSearchFrame, centruz.SlowyTween, {
+				quintus.PlayAnimate(InnerSearchFrame, quintus.SlowyTween, {
 					BackgroundTransparency = 0,
 					Size = UDim2.new(1, -1, 0, 26),
 					Position = UDim2.new(0.5, 0, 0.5, 0),
 				})
 
-				centruz.PlayAnimate(UIStroke, twin2, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke, twin2, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 
-				centruz.PlayAnimate(TextBox, twin2, {
+				quintus.PlayAnimate(TextBox, twin2, {
 					TextTransparency = 0.250,
 				})
 			else
-				centruz.PlayAnimate(InnerSearchFrame, centruz.SlowyTween, {
+				quintus.PlayAnimate(InnerSearchFrame, quintus.SlowyTween, {
 					BackgroundTransparency = 1,
 					Position = UDim2.new(0.5, 0, 0.5, -5),
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 					Transparency = 1,
 				})
 
-				centruz.PlayAnimate(TextBox, centruz.ManualTween, {
+				quintus.PlayAnimate(TextBox, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 			end
@@ -1985,7 +1985,7 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 			DropdownFrame.Parent = nil
 		else
 			DropdownFrame.Visible = true
-			DropdownFrame.Parent = centruz.ScreenGui
+			DropdownFrame.Parent = quintus.ScreenGui
 		end
 	end))).Connection
 
@@ -2011,7 +2011,7 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 			DropdownFrame.Size =
 				UDim2.new(0, size_x, 0, math.clamp(UIListLayout.AbsoluteContentSize.Y + 7, 10, MaxDropdownHeight))
 
-			centruz.PlayAnimate(DropdownFrame, centruz.SlowyTween, {
+			quintus.PlayAnimate(DropdownFrame, quintus.SlowyTween, {
 				BackgroundTransparency = 0,
 				Size = UDim2.new(
 					0,
@@ -2025,20 +2025,20 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 				),
 			})
 
-			centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 
-			centruz.PlayAnimate(Arrow, centruz.SlowyTween, {
+			quintus.PlayAnimate(Arrow, quintus.SlowyTween, {
 				Rotation = 180,
 			})
 
 			--[[if not Dropdown.Multi then
-				centruz.PlayAnimate(Arrow, centruz.SlowyTween, {
+				quintus.PlayAnimate(Arrow, quintus.SlowyTween, {
 					Rotation = 180,
 				})
 			else
-				centruz.PlayAnimate(Arrow, centruz.SlowyTween, {
+				quintus.PlayAnimate(Arrow, quintus.SlowyTween, {
 					Rotation = 0,
 				})
 			end]]
@@ -2049,7 +2049,7 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 						v.TextButton.TextTransparency = 1
 					end
 
-					centruz.PlayAnimate(v.TextButton, centruz.SlowyTween, {
+					quintus.PlayAnimate(v.TextButton, quintus.SlowyTween, {
 						TextTransparency = (v.TextButton:GetAttribute("Value") and 0.25) or 0.5,
 					})
 				end
@@ -2057,17 +2057,17 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 		else
 			for i, v in next, ScrollingFrame:GetChildren() do
 				if v:IsA("Frame") then
-					centruz.PlayAnimate(v.TextButton, centruz.SlowyTween, {
+					quintus.PlayAnimate(v.TextButton, quintus.SlowyTween, {
 						TextTransparency = 1,
 					})
 				end
 			end
 
-			centruz.PlayAnimate(Arrow, centruz.SlowyTween, {
+			quintus.PlayAnimate(Arrow, quintus.SlowyTween, {
 				Rotation = 0,
 			})
 
-			centruz.PlayAnimate(DropdownFrame, centruz.SlowyTween, {
+			quintus.PlayAnimate(DropdownFrame, quintus.SlowyTween, {
 				BackgroundTransparency = 1,
 				Position = UDim2.fromOffset(
 					MainBlock.AbsolutePosition.X + (size_x / 2),
@@ -2075,7 +2075,7 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 				),
 			})
 
-			centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 				Transparency = 1,
 			})
 		end
@@ -2172,16 +2172,16 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 			TextButton.BorderSizePixel = 0
 			TextButton.Size = TargetImage and UDim2.new(1, -8, 1, 0) or UDim2.new(1, -2, 1, 0)
 			TextButton.ZIndex = MainBlock.ZIndex + 68 + 200 + 1
-			TextButton.Font = centruz.CurrentFont.Bd
+			TextButton.Font = quintus.CurrentFont.Bd
 			TextButton.Text = tostring(Target)
 			TextButton.Position = TargetImage and UDim2.new(0, 16, 0.5, 0) or UDim2.new(0, 0, 0.5, 0)
-			TextButton.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+			TextButton.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 			TextButton.TextSize = 12.000
 			TextButton.TextStrokeTransparency = 0.750
 			TextButton.TextTransparency = 1
 			TextButton.TextXAlignment = Enum.TextXAlignment.Left
 
-			centruz:AddToRegisiteryFont(TextButton, "Bd")
+			quintus:AddToRegisiteryFont(TextButton, "Bd")
 
 			if Dropdown.Multi then
 				local IsDefault = Dropdown.IsMatch(Target)
@@ -2242,7 +2242,7 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 		end
 	end
 
-	centruz:CreateInput(MainBlock, function()
+	quintus:CreateInput(MainBlock, function()
 		if Dropdown.SecureSignal then
 			Dropdown.SecureSignal:Disconnect()
 			Dropdown.SecureSignal = nil
@@ -2250,14 +2250,14 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 
 		Dropdown.SetRender(true)
 
-		Dropdown.SecureSignal = centruz:Clean(UserInputService.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(input)
+		Dropdown.SecureSignal = quintus:Clean(UserInputService.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(input)
 			if
 				input.UserInputType == Enum.UserInputType.MouseButton1
 				or input.UserInputType == Enum.UserInputType.Touch
 			then
 				if
-					not centruz:IsMouseOverFrame(MainBlock)
-					and not centruz:IsMouseOverFrame(DropdownFrame)
+					not quintus:IsMouseOverFrame(MainBlock)
+					and not quintus:IsMouseOverFrame(DropdownFrame)
 				then
 					Dropdown.SetRender(false)
 
@@ -2299,7 +2299,7 @@ function centruz:CreateDropdown(MainBlock: Frame, Arrow: TextLabel, SearchBar: b
 	return Dropdown
 end
 
-function centruz:CreateColorPicker(TargetBlock: Frame)
+function quintus:CreateColorPicker(TargetBlock: Frame)
 	local ColorPicker = {}
 	local ColorPickerFrame = Instance.new("Frame")
 	local UIStroke = Instance.new("UIStroke")
@@ -2330,9 +2330,9 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	local CodeBValue = Instance.new("TextLabel")
 
 	ColorPickerFrame.Name = "ColorPickerFrame"
-	ColorPickerFrame.Parent = centruz.ScreenGui
+	ColorPickerFrame.Parent = quintus.ScreenGui
 	ColorPickerFrame.AnchorPoint = Vector2.new(0.5, 0)
-	ColorPickerFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Main
+	ColorPickerFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Main
 	ColorPickerFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	ColorPickerFrame.BorderSizePixel = 0
 	ColorPickerFrame.Position = UDim2.new(255, 2, 255, 2)
@@ -2340,9 +2340,9 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	ColorPickerFrame.Active = true
 	ColorPickerFrame.ZIndex = TargetBlock.ZIndex + 45 + 200
 
-	UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+	UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 	UIStroke.Parent = ColorPickerFrame
-	UIStroke.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 	UICorner.Parent = ColorPickerFrame
 
@@ -2354,11 +2354,11 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	SatVibMap.Position = UDim2.new(0, 10, 0, 10)
 	SatVibMap.Size = UDim2.new(0, 140, 0, 140)
 	SatVibMap.ZIndex = TargetBlock.ZIndex + 46 + 200
-	SatVibMap.Image = centruz.SpecialAssets["#001"]
+	SatVibMap.Image = quintus.SpecialAssets["#001"]
 
-	UIStroke_2.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+	UIStroke_2.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 	UIStroke_2.Parent = SatVibMap
-	UIStroke_2.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke_2.Transparency = (quintus.Stroke and 0) or 1
 
 	CircleIcon.Name = "CircleIcon"
 	CircleIcon.Parent = SatVibMap
@@ -2371,7 +2371,7 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	CircleIcon.Size = UDim2.new(0, 11, 0, 11)
 	CircleIcon.SizeConstraint = Enum.SizeConstraint.RelativeYY
 	CircleIcon.ZIndex = TargetBlock.ZIndex + 47 + 200
-	CircleIcon.FontFace = centruz.BuiltInRegular
+	CircleIcon.FontFace = quintus.BuiltInRegular
 	CircleIcon.Text = "circle-plus"
 	CircleIcon.TextColor3 = Color3.fromRGB(0, 0, 0)
 	CircleIcon.TextScaled = true
@@ -2389,9 +2389,9 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	ColorHexMap.Size = UDim2.new(0, 15, 0, 140)
 	ColorHexMap.ZIndex = TargetBlock.ZIndex + 46 + 200
 
-	UIStroke_3.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+	UIStroke_3.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 	UIStroke_3.Parent = ColorHexMap
-	UIStroke_3.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke_3.Transparency = (quintus.Stroke and 0) or 1
 
 	UIGradient.Color = ColorSequence.new({
 		ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 0, 0)),
@@ -2420,14 +2420,14 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	ColorSelection.Size = UDim2.new(1, 0, 0, 3)
 	ColorSelection.ZIndex = TargetBlock.ZIndex + 47 + 200
 
-	UIStroke_4.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+	UIStroke_4.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 	UIStroke_4.Parent = ColorSelection
-	UIStroke_4.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke_4.Transparency = (quintus.Stroke and 0) or 1
 
 	HexCodeFrame.Name = "HexCodeFrame"
 	HexCodeFrame.Parent = ColorPickerFrame
 	HexCodeFrame.AnchorPoint = Vector2.new(0.5, 1)
-	HexCodeFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+	HexCodeFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 	HexCodeFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	HexCodeFrame.BorderSizePixel = 0
 	HexCodeFrame.Position = UDim2.new(0.5, 0, 1, -7)
@@ -2437,9 +2437,9 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	UICorner_2.CornerRadius = UDim.new(0, 6)
 	UICorner_2.Parent = HexCodeFrame
 
-	UIStroke_5.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+	UIStroke_5.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 	UIStroke_5.Parent = HexCodeFrame
-	UIStroke_5.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke_5.Transparency = (quintus.Stroke and 0) or 1
 
 	HexCodeValue.Name = "HexCodeValue"
 	HexCodeValue.Parent = HexCodeFrame
@@ -2451,19 +2451,19 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	HexCodeValue.Position = UDim2.new(0, 5, 0.5, 0)
 	HexCodeValue.Size = UDim2.new(1, 0, 0.699999988, 0)
 	HexCodeValue.ZIndex = TargetBlock.ZIndex + 47 + 200
-	HexCodeValue.Font = centruz.CurrentFont.Bd
+	HexCodeValue.Font = quintus.CurrentFont.Bd
 	HexCodeValue.Text = "#ffff"
-	HexCodeValue.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+	HexCodeValue.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 	HexCodeValue.TextSize = 11.000
 	HexCodeValue.TextTransparency = 0.500
 	HexCodeValue.TextXAlignment = Enum.TextXAlignment.Left
 	
-	centruz:AddToRegisiteryFont(HexCodeValue, "Bd")
+	quintus:AddToRegisiteryFont(HexCodeValue, "Bd")
 
 	BlockRFrame.Name = "BlockRFrame"
 	BlockRFrame.Parent = ColorPickerFrame
 	BlockRFrame.AnchorPoint = Vector2.new(0, 1)
-	BlockRFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+	BlockRFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 	BlockRFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	BlockRFrame.BorderSizePixel = 0
 	BlockRFrame.Position = UDim2.new(0, 10, 1, -26)
@@ -2473,9 +2473,9 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	UICorner_3.CornerRadius = UDim.new(0, 6)
 	UICorner_3.Parent = BlockRFrame
 
-	UIStroke_6.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+	UIStroke_6.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 	UIStroke_6.Parent = BlockRFrame
-	UIStroke_6.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke_6.Transparency = (quintus.Stroke and 0) or 1
 
 	CodeRValue.Name = "CodeRValue"
 	CodeRValue.Parent = BlockRFrame
@@ -2487,19 +2487,19 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	CodeRValue.Position = UDim2.new(0, 5, 0.5, 0)
 	CodeRValue.Size = UDim2.new(1, 0, 0.699999988, 0)
 	CodeRValue.ZIndex = TargetBlock.ZIndex + 47 + 200
-	CodeRValue.Font = centruz.CurrentFont.Bd
+	CodeRValue.Font = quintus.CurrentFont.Bd
 	CodeRValue.Text = "R: 255"
-	CodeRValue.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+	CodeRValue.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 	CodeRValue.TextSize = 11.000
 	CodeRValue.TextTransparency = 0.500
 	CodeRValue.TextXAlignment = Enum.TextXAlignment.Left
 	
-	centruz:AddToRegisiteryFont(CodeRValue, "Bd")
+	quintus:AddToRegisiteryFont(CodeRValue, "Bd")
 
 	BlockGFrame.Name = "BlockGFrame"
 	BlockGFrame.Parent = ColorPickerFrame
 	BlockGFrame.AnchorPoint = Vector2.new(0.5, 1)
-	BlockGFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+	BlockGFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 	BlockGFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	BlockGFrame.BorderSizePixel = 0
 	BlockGFrame.Position = UDim2.new(0.5, 0, 1, -26)
@@ -2509,9 +2509,9 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	UICorner_4.CornerRadius = UDim.new(0, 6)
 	UICorner_4.Parent = BlockGFrame
 
-	UIStroke_7.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+	UIStroke_7.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 	UIStroke_7.Parent = BlockGFrame
-	UIStroke_7.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke_7.Transparency = (quintus.Stroke and 0) or 1
 
 	CodeGValue.Name = "CodeGValue"
 	CodeGValue.Parent = BlockGFrame
@@ -2523,19 +2523,19 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	CodeGValue.Position = UDim2.new(0, 5, 0.5, 0)
 	CodeGValue.Size = UDim2.new(1, 0, 0.699999988, 0)
 	CodeGValue.ZIndex = TargetBlock.ZIndex + 47 + 200
-	CodeGValue.Font = centruz.CurrentFont.Bd
+	CodeGValue.Font = quintus.CurrentFont.Bd
 	CodeGValue.Text = "G: 255"
-	CodeGValue.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+	CodeGValue.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 	CodeGValue.TextSize = 11.000
 	CodeGValue.TextTransparency = 0.500
 	CodeGValue.TextXAlignment = Enum.TextXAlignment.Left
 	
-	centruz:AddToRegisiteryFont(CodeGValue, "Bd")
+	quintus:AddToRegisiteryFont(CodeGValue, "Bd")
 
 	BlockBFrame.Name = "BlockBFrame"
 	BlockBFrame.Parent = ColorPickerFrame
 	BlockBFrame.AnchorPoint = Vector2.new(1, 1)
-	BlockBFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+	BlockBFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 	BlockBFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	BlockBFrame.BorderSizePixel = 0
 	BlockBFrame.Position = UDim2.new(1, -10, 1, -26)
@@ -2545,9 +2545,9 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	UICorner_5.CornerRadius = UDim.new(0, 6)
 	UICorner_5.Parent = BlockBFrame
 
-	UIStroke_8.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+	UIStroke_8.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 	UIStroke_8.Parent = BlockBFrame
-	UIStroke_8.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke_8.Transparency = (quintus.Stroke and 0) or 1
 
 	CodeBValue.Name = "CodeBValue"
 	CodeBValue.Parent = BlockBFrame
@@ -2559,26 +2559,26 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	CodeBValue.Position = UDim2.new(0, 5, 0.5, 0)
 	CodeBValue.Size = UDim2.new(1, 0, 0.699999988, 0)
 	CodeBValue.ZIndex = TargetBlock.ZIndex + 47 + 200
-	CodeBValue.Font = centruz.CurrentFont.Bd
+	CodeBValue.Font = quintus.CurrentFont.Bd
 	CodeBValue.Text = "B: 255"
-	CodeBValue.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+	CodeBValue.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 	CodeBValue.TextSize = 11.000
 	CodeBValue.TextTransparency = 0.500
 	CodeBValue.TextXAlignment = Enum.TextXAlignment.Left
 	
-	centruz:AddToRegisiteryFont(CodeBValue, "Bd")
+	quintus:AddToRegisiteryFont(CodeBValue, "Bd")
 
 	ColorPicker.H = 1
 	ColorPicker.S = 1
 	ColorPicker.V = 1
 
-	ColorPicker.Thread = centruz:Clean(ColorPickerFrame:GetPropertyChangedSignal("BackgroundTransparency"):Connect(LPH_NO_VIRTUALIZE(function()
+	ColorPicker.Thread = quintus:Clean(ColorPickerFrame:GetPropertyChangedSignal("BackgroundTransparency"):Connect(LPH_NO_VIRTUALIZE(function()
 		if ColorPickerFrame.BackgroundTransparency > 0.9 then
 			ColorPickerFrame.Visible = false
 			ColorPickerFrame.Parent = nil
 		else
 			ColorPickerFrame.Visible = true
-			ColorPickerFrame.Parent = centruz.ScreenGui
+			ColorPickerFrame.Parent = quintus.ScreenGui
 		end
 	end))).Connection
 
@@ -2589,165 +2589,165 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 				TargetBlock.AbsolutePosition.Y + 35
 			)
 
-			centruz.PlayAnimate(ColorPickerFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(ColorPickerFrame, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(SatVibMap, centruz.ManualTween, {
+			quintus.PlayAnimate(SatVibMap, quintus.ManualTween, {
 				ImageTransparency = 0,
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(CircleIcon, centruz.ManualTween, {
+			quintus.PlayAnimate(CircleIcon, quintus.ManualTween, {
 				TextTransparency = 0.500,
 			})
 
-			centruz.PlayAnimate(ColorHexMap, centruz.ManualTween, {
+			quintus.PlayAnimate(ColorHexMap, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(HexCodeFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(HexCodeFrame, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(HexCodeValue, centruz.ManualTween, {
+			quintus.PlayAnimate(HexCodeValue, quintus.ManualTween, {
 				TextTransparency = 0.500,
 			})
 
-			centruz.PlayAnimate(CodeRValue, centruz.ManualTween, {
+			quintus.PlayAnimate(CodeRValue, quintus.ManualTween, {
 				TextTransparency = 0.500,
 			})
 
-			centruz.PlayAnimate(BlockRFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(BlockRFrame, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(CodeGValue, centruz.ManualTween, {
+			quintus.PlayAnimate(CodeGValue, quintus.ManualTween, {
 				TextTransparency = 0.500,
 			})
 
-			centruz.PlayAnimate(BlockGFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(BlockGFrame, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(CodeBValue, centruz.ManualTween, {
+			quintus.PlayAnimate(CodeBValue, quintus.ManualTween, {
 				TextTransparency = 0.500,
 			})
 
-			centruz.PlayAnimate(BlockBFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(BlockBFrame, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 
-			centruz.PlayAnimate(UIStroke_2, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke_2, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 
-			centruz.PlayAnimate(UIStroke_3, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke_3, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 
-			centruz.PlayAnimate(UIStroke_4, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke_4, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 
-			centruz.PlayAnimate(UIStroke_5, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke_5, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 
-			centruz.PlayAnimate(UIStroke_6, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke_6, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 
-			centruz.PlayAnimate(UIStroke_7, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke_7, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 
-			centruz.PlayAnimate(UIStroke_8, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke_8, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 		else
-			centruz.PlayAnimate(ColorPickerFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(ColorPickerFrame, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(SatVibMap, centruz.ManualTween, {
+			quintus.PlayAnimate(SatVibMap, quintus.ManualTween, {
 				ImageTransparency = 1,
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(CircleIcon, centruz.ManualTween, {
+			quintus.PlayAnimate(CircleIcon, quintus.ManualTween, {
 				TextTransparency = 1,
 			})
 
-			centruz.PlayAnimate(ColorHexMap, centruz.ManualTween, {
+			quintus.PlayAnimate(ColorHexMap, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(HexCodeFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(HexCodeFrame, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(HexCodeValue, centruz.ManualTween, {
+			quintus.PlayAnimate(HexCodeValue, quintus.ManualTween, {
 				TextTransparency = 1,
 			})
 
-			centruz.PlayAnimate(CodeRValue, centruz.ManualTween, {
+			quintus.PlayAnimate(CodeRValue, quintus.ManualTween, {
 				TextTransparency = 1,
 			})
 
-			centruz.PlayAnimate(BlockRFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(BlockRFrame, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(CodeGValue, centruz.ManualTween, {
+			quintus.PlayAnimate(CodeGValue, quintus.ManualTween, {
 				TextTransparency = 1,
 			})
 
-			centruz.PlayAnimate(BlockGFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(BlockGFrame, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(CodeBValue, centruz.ManualTween, {
+			quintus.PlayAnimate(CodeBValue, quintus.ManualTween, {
 				TextTransparency = 1,
 			})
 
-			centruz.PlayAnimate(BlockBFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(BlockBFrame, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 				Transparency = 1,
 			})
 
-			centruz.PlayAnimate(UIStroke_2, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke_2, quintus.ManualTween, {
 				Transparency = 1,
 			})
 
-			centruz.PlayAnimate(UIStroke_3, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke_3, quintus.ManualTween, {
 				Transparency = 1,
 			})
 
-			centruz.PlayAnimate(UIStroke_4, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke_4, quintus.ManualTween, {
 				Transparency = 1,
 			})
 
-			centruz.PlayAnimate(UIStroke_5, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke_5, quintus.ManualTween, {
 				Transparency = 1,
 			})
 
-			centruz.PlayAnimate(UIStroke_6, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke_6, quintus.ManualTween, {
 				Transparency = 1,
 			})
 
-			centruz.PlayAnimate(UIStroke_7, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke_7, quintus.ManualTween, {
 				Transparency = 1,
 			})
 
-			centruz.PlayAnimate(UIStroke_8, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke_8, quintus.ManualTween, {
 				Transparency = 1,
 			})
 		end
@@ -2758,15 +2758,15 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 		local TargetParse = Color3.fromHSV(ColorPicker.H, 1, 1)
 		local MainParse = Color3.fromHSV(ColorPicker.H, ColorPicker.S, ColorPicker.V)
 
-		centruz.PlayAnimate(SatVibMap, centruz.ManualTween, {
+		quintus.PlayAnimate(SatVibMap, quintus.ManualTween, {
 			BackgroundColor3 = TargetParse,
 		})
 
-		centruz.PlayAnimate(CircleIcon, centruz.ManualTween, {
+		quintus.PlayAnimate(CircleIcon, quintus.ManualTween, {
 			Position = UDim2.fromScale(ColorPicker.S, 1 - ColorPicker.V),
 		})
 
-		centruz.PlayAnimate(ColorSelection, centruz.ManualTween, {
+		quintus.PlayAnimate(ColorSelection, quintus.ManualTween, {
 			Position = UDim2.fromScale(0.5, ColorPicker.H),
 		})
 
@@ -2792,7 +2792,7 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	local SPAWN_THREAD
 	local IsHolding = false
 
-	centruz:Clean(ColorPickerFrame.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(Input)
+	quintus:Clean(ColorPickerFrame.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(Input)
 		if
 			Input.UserInputType == Enum.UserInputType.MouseButton1
 			or Input.UserInputType == Enum.UserInputType.Touch
@@ -2819,7 +2819,7 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 		end
 	end)))
 
-	centruz:Clean(ColorPickerFrame.InputEnded:Connect(LPH_NO_VIRTUALIZE(function(Input)
+	quintus:Clean(ColorPickerFrame.InputEnded:Connect(LPH_NO_VIRTUALIZE(function(Input)
 		if
 			Input.UserInputType == Enum.UserInputType.MouseButton1
 			or Input.UserInputType == Enum.UserInputType.Touch
@@ -2833,7 +2833,7 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 		end
 	end)))
 
-	centruz:Clean(ColorHexMap.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(Input)
+	quintus:Clean(ColorHexMap.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(Input)
 		if
 			Input.UserInputType == Enum.UserInputType.MouseButton1
 			or Input.UserInputType == Enum.UserInputType.Touch
@@ -2854,7 +2854,7 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 		end
 	end)))
 
-	centruz:Clean(SatVibMap.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(Input)
+	quintus:Clean(SatVibMap.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(Input)
 		if
 			Input.UserInputType == Enum.UserInputType.MouseButton1
 			or Input.UserInputType == Enum.UserInputType.Touch
@@ -2878,7 +2878,7 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	end)))
 
 	local SingalCloser
-	centruz:CreateInput(
+	quintus:CreateInput(
 		TargetBlock,
 		LPH_NO_VIRTUALIZE(function()
 			if SingalCloser then
@@ -2888,14 +2888,14 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 
 			ColorPicker.SetRender(true)
 
-			SingalCloser = centruz:Clean(UserInputService.InputBegan:Connect(function(Input)
+			SingalCloser = quintus:Clean(UserInputService.InputBegan:Connect(function(Input)
 				if
 					Input.UserInputType == Enum.UserInputType.MouseButton1
 					or Input.UserInputType == Enum.UserInputType.Touch
 				then
 					if
-						not centruz:IsMouseOverFrame(TargetBlock)
-						and not centruz:IsMouseOverFrame(ColorPickerFrame)
+						not quintus:IsMouseOverFrame(TargetBlock)
+						and not quintus:IsMouseOverFrame(ColorPickerFrame)
 					then
 						ColorPicker.SetRender(false)
 
@@ -2912,11 +2912,11 @@ function centruz:CreateColorPicker(TargetBlock: Frame)
 	return ColorPicker
 end
 
-function centruz:RegisiterItems(Block: Frame, Signal)
+function quintus:RegisiterItems(Block: Frame, Signal)
 	local Items = {}
 
 	function Items:AddToggle(Flag: string, Config)
-		Config = centruz:ProcessParams(Config, {
+		Config = quintus:ProcessParams(Config, {
 			Title = "Toggle",
 			Default = false,
 			Callback = EmptyFunction,
@@ -2948,7 +2948,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		ToggleIner.Name = "ToggleIner"
 		ToggleIner.Parent = ToggleFrame
 		ToggleIner.AnchorPoint = Vector2.new(0, 0.5)
-		ToggleIner.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+		ToggleIner.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 		ToggleIner.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		ToggleIner.BorderSizePixel = 0
 		ToggleIner.Position = UDim2.new(0, 3, 0.5, 0)
@@ -2956,9 +2956,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		ToggleIner.SizeConstraint = Enum.SizeConstraint.RelativeYY
 		ToggleIner.ZIndex = Block.ZIndex + 10
 
-		UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke.Parent = ToggleIner
-		UIStroke.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 		UICorner.CornerRadius = UDim.new(0, 4)
 		UICorner.Parent = ToggleIner
@@ -2973,9 +2973,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		EnableIcon.Position = UDim2.new(0.5, 0, 0.5, 0)
 		EnableIcon.Size = UDim2.new(0.800000012, 0, 0.800000012, 0)
 		EnableIcon.ZIndex = Block.ZIndex + 12
-		EnableIcon.FontFace = centruz.BuiltInBold
+		EnableIcon.FontFace = quintus.BuiltInBold
 		EnableIcon.Text = "check-large"
-		EnableIcon.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Main
+		EnableIcon.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Main
 		EnableIcon.TextScaled = true
 		EnableIcon.TextSize = 14.000
 		EnableIcon.TextTransparency = 0.200
@@ -2984,20 +2984,20 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 
 		Frame.Parent = ToggleIner
 		Frame.AnchorPoint = Vector2.new(0.5, 0.5)
-		Frame.BackgroundColor3 = centruz.AccentColor
+		Frame.BackgroundColor3 = quintus.AccentColor
 		Frame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		Frame.BorderSizePixel = 0
 		Frame.Position = UDim2.new(0.5, 0, 0.5, 0)
 		Frame.Size = UDim2.new(1, 0, 1, 0)
 		Frame.ZIndex = Block.ZIndex + 11
 
-		centruz:AddToRegisiteryColor(Frame, "BackgroundColor3")
+		quintus:AddToRegisiteryColor(Frame, "BackgroundColor3")
 
 		UICorner_2.CornerRadius = UDim.new(0, 4)
 		UICorner_2.Parent = Frame
 
 		--[[UIGradient.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0.00, centruz.ThemeColor[centruz.CurrentTheme].Text),
+			ColorSequenceKeypoint.new(0.00, quintus.ThemeColor[quintus.CurrentTheme].Text),
 			ColorSequenceKeypoint.new(1.00, Color3.fromRGB(153, 153, 153)),
 		})
 		UIGradient.Rotation = 90
@@ -3013,14 +3013,14 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		MainLabel.Position = UDim2.new(0, 25, 0.5, 0)
 		MainLabel.Size = UDim2.new(0, 200, 1, 0)
 		MainLabel.ZIndex = Block.ZIndex + 10
-		MainLabel.Font = centruz.CurrentFont.Bd
+		MainLabel.Font = quintus.CurrentFont.Bd
 		MainLabel.Text = Config.Title
-		MainLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		MainLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		MainLabel.TextSize = 12.000
 		MainLabel.TextTransparency = 0.250
 		MainLabel.TextXAlignment = Enum.TextXAlignment.Left
 	
-		centruz:AddToRegisiteryFont(MainLabel, "Bd")
+		quintus:AddToRegisiteryFont(MainLabel, "Bd")
 
 		LabelIcon.Name = "LabelIcon"
 		LabelIcon.Parent = ToggleFrame
@@ -3033,9 +3033,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		LabelIcon.Size = UDim2.new(0.949999988, 0, 0.949999988, 0)
 		LabelIcon.SizeConstraint = Enum.SizeConstraint.RelativeYY
 		LabelIcon.ZIndex = Block.ZIndex + 12
-		LabelIcon.FontFace = centruz.BuiltInBold
+		LabelIcon.FontFace = quintus.BuiltInBold
 		LabelIcon.Text = "gear"
-		LabelIcon.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		LabelIcon.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		LabelIcon.TextScaled = true
 		LabelIcon.TextSize = 14.000
 		LabelIcon.TextTransparency = 0.500
@@ -3044,30 +3044,30 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 
 		function Toggle:SetToggle(value)
 			if value then
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 0.25,
 				})
 
-				centruz.PlayAnimate(EnableIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(EnableIcon, quintus.ManualTween, {
 					TextTransparency = 0.2,
 					Size = UDim2.new(0.8, 0, 0.8, 0),
 				})
 
-				centruz.PlayAnimate(Frame, centruz.ManualTween, {
+				quintus.PlayAnimate(Frame, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 					Size = UDim2.new(1, 0, 1, 0)
 				})
 			else
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 0.45,
 				})
 
-				centruz.PlayAnimate(EnableIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(EnableIcon, quintus.ManualTween, {
 					TextTransparency = 1,
 					Size = UDim2.new(0.5, 0, 0.5, 0),
 				})
 
-				centruz.PlayAnimate(Frame, centruz.ManualTween, {
+				quintus.PlayAnimate(Frame, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(0, 0, 0, 0)
 				})
@@ -3078,46 +3078,46 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 			if value then
 				Toggle:SetToggle(Config.Default)
 
-				centruz.PlayAnimate(LabelIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(LabelIcon, quintus.ManualTween, {
 					TextTransparency = 0.5,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 
-				centruz.PlayAnimate(ToggleIner, centruz.ManualTween, {
+				quintus.PlayAnimate(ToggleIner, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 			else
-				centruz.PlayAnimate(LabelIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(LabelIcon, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 					Transparency = 1,
 				})
 
-				centruz.PlayAnimate(ToggleIner, centruz.ManualTween, {
+				quintus.PlayAnimate(ToggleIner, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(EnableIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(EnableIcon, quintus.ManualTween, {
 					TextTransparency = 1,
 					Size = UDim2.new(0.5, 0, 0.5, 0),
 				})
 
-				centruz.PlayAnimate(Frame, centruz.ManualTween, {
+				quintus.PlayAnimate(Frame, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 			end
 		end)
 
-		centruz:CreateInput(
+		quintus:CreateInput(
 			ToggleIner,
 			LPH_NO_VIRTUALIZE(function()
 				Config.Default = not Config.Default
@@ -3145,7 +3145,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end
 
 		if Config.Option then
-			Toggle.Option = centruz:CreateOption(LabelIcon).Option
+			Toggle.Option = quintus:CreateOption(LabelIcon).Option
 		end
 
 		function Toggle:GetValue()
@@ -3162,14 +3162,14 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end
 
 		if Flag then
-			centruz.Flags[Flag] = Toggle
+			quintus.Flags[Flag] = Toggle
 		end
 
 		return Toggle
 	end
 
 	function Items:AddSlider(Flag: string, Config)
-		Config = centruz:ProcessParams(Config, {
+		Config = quintus:ProcessParams(Config, {
 			Title = "Slider",
 			Default = 50,
 			Min = 0,
@@ -3220,14 +3220,14 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		MainLabel.Position = UDim2.new(0, 3, 0, 5)
 		MainLabel.Size = UDim2.new(0, 60, 0, 10)
 		MainLabel.ZIndex = Block.ZIndex + 10
-		MainLabel.Font = centruz.CurrentFont.Bd
+		MainLabel.Font = quintus.CurrentFont.Bd
 		MainLabel.Text = Config.Title
-		MainLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		MainLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		MainLabel.TextSize = 12.000
 		MainLabel.TextTransparency = 0.250
 		MainLabel.TextXAlignment = Enum.TextXAlignment.Left
 	
-		centruz:AddToRegisiteryFont(MainLabel, "Bd")
+		quintus:AddToRegisiteryFont(MainLabel, "Bd")
 
 		LabelIcon.Name = "LabelIcon"
 		LabelIcon.Parent = SliderFrame
@@ -3240,9 +3240,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		LabelIcon.Size = UDim2.new(0, 14, 0, 14)
 		LabelIcon.SizeConstraint = Enum.SizeConstraint.RelativeYY
 		LabelIcon.ZIndex = Block.ZIndex + 12
-		LabelIcon.FontFace = centruz.BuiltInBold
+		LabelIcon.FontFace = quintus.BuiltInBold
 		LabelIcon.Text = "gear"
-		LabelIcon.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		LabelIcon.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		LabelIcon.TextScaled = true
 		LabelIcon.TextSize = 14.000
 		LabelIcon.TextTransparency = 0.500
@@ -3252,7 +3252,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		SlideBox.Name = "SlideBox"
 		SlideBox.Parent = SliderFrame
 		SlideBox.AnchorPoint = Vector2.new(0.5, 1)
-		SlideBox.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+		SlideBox.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 		SlideBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		SlideBox.BorderSizePixel = 0
 		SlideBox.Position = UDim2.new(0.5, 0, 1, -1)
@@ -3262,20 +3262,20 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		UICorner.CornerRadius = UDim.new(0, 6)
 		UICorner.Parent = SlideBox
 
-		UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke.Parent = SlideBox
-		UIStroke.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 		MovingFrame.Name = "MovingFrame"
 		MovingFrame.Parent = SlideBox
 		MovingFrame.AnchorPoint = Vector2.new(0, 0.5)
-		MovingFrame.BackgroundColor3 = centruz.AccentColor
+		MovingFrame.BackgroundColor3 = quintus.AccentColor
 		MovingFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		MovingFrame.BorderSizePixel = 0
 		MovingFrame.Position = UDim2.new(0, 0, 0.5, 0)
 		MovingFrame.Size = UDim2.new(GetModalSize(), 0, 1, 0)
 
-		centruz:AddToRegisiteryColor(MovingFrame, "BackgroundColor3")
+		quintus:AddToRegisiteryColor(MovingFrame, "BackgroundColor3")
 
 		MovingFrame.ZIndex = Block.ZIndex + 13
 
@@ -3283,7 +3283,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		UICorner_2.Parent = MovingFrame
 
 		--[[UIGradient.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0.00, centruz.ThemeColor[centruz.CurrentTheme].Text),
+			ColorSequenceKeypoint.new(0.00, quintus.ThemeColor[quintus.CurrentTheme].Text),
 			ColorSequenceKeypoint.new(1.00, Color3.fromRGB(153, 153, 153)),
 		})
 		UIGradient.Rotation = 90
@@ -3300,113 +3300,113 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		InputBox.ZIndex = Block.ZIndex + 13
 		InputBox.ClipsDescendants = true
 
-		UIStroke_2.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke_2.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke_2.Parent = InputBox
-		UIStroke_2.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke_2.Transparency = (quintus.Stroke and 0) or 1
 
 		UICorner_3.CornerRadius = UDim.new(0, 3)
 		UICorner_3.Parent = InputBox
 
 		ValueLabel.Name = "ValueLabel"
 		ValueLabel.Parent = SliderFrame
-		ValueLabel.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+		ValueLabel.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 		ValueLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		ValueLabel.BorderSizePixel = 0
 		ValueLabel.Position = UDim2.new(0, 65, 0, 5)
 		ValueLabel.Size = UDim2.new(0, 25, 0, 10)
 		ValueLabel.ZIndex = Block.ZIndex + 10
-		ValueLabel.Font = centruz.CurrentFont.Bd
+		ValueLabel.Font = quintus.CurrentFont.Bd
 		ValueLabel.Text = (tostring(Config.Default) or "").. (Config.Type and typeof(Config.Type) == "function" and tostring(Config.Type(Config.Default or 0)) or tostring(Config.Type) or "")
-		ValueLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		ValueLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		ValueLabel.TextSize = 11.000
 		ValueLabel.TextTransparency = 0.500
 		ValueLabel.ClearTextOnFocus = false
 	
-		centruz:AddToRegisiteryFont(ValueLabel, "Bd")
+		quintus:AddToRegisiteryFont(ValueLabel, "Bd")
 
-		UIStroke_3.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke_3.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke_3.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 		UIStroke_3.Parent = ValueLabel
-		UIStroke_3.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke_3.Transparency = (quintus.Stroke and 0) or 1
 
 		UICorner_4.CornerRadius = UDim.new(0, 3)
 		UICorner_4.Parent = ValueLabel
 
 		Slider.SetRender = LPH_NO_VIRTUALIZE(function(v1)
 			if v1 then
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 0.250,
 				})
 
-				centruz.PlayAnimate(SlideBox, centruz.ManualTween, {
+				quintus.PlayAnimate(SlideBox, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(MovingFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(MovingFrame, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 					Size = UDim2.new(GetModalSize(), 0, 1, 0),
 				})
 
-				centruz.PlayAnimate(InputBox, centruz.ManualTween, {
+				quintus.PlayAnimate(InputBox, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(ValueLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(ValueLabel, quintus.ManualTween, {
 					TextTransparency = 0.500,
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 
-				centruz.PlayAnimate(UIStroke_2, centruz.ManualTween, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke_2, quintus.ManualTween, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 
-				centruz.PlayAnimate(UIStroke_3, centruz.ManualTween, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke_3, quintus.ManualTween, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 
-				centruz.PlayAnimate(LabelIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(LabelIcon, quintus.ManualTween, {
 					TextTransparency = 0.500,
 				})
 			else
-				centruz.PlayAnimate(LabelIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(LabelIcon, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(SlideBox, centruz.ManualTween, {
+				quintus.PlayAnimate(SlideBox, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(MovingFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(MovingFrame, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(GetModalSize(), 0, 1, 0),
 				})
 
-				centruz.PlayAnimate(InputBox, centruz.ManualTween, {
+				quintus.PlayAnimate(InputBox, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(ValueLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(ValueLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 					Transparency = 1,
 				})
 
-				centruz.PlayAnimate(UIStroke_2, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke_2, quintus.ManualTween, {
 					Transparency = 1,
 				})
 
-				centruz.PlayAnimate(UIStroke_3, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke_3, quintus.ManualTween, {
 					Transparency = 1,
 				})
 			end
@@ -3430,7 +3430,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 
 				ValueLabel.Size = UDim2.new(0, ValueSize.X + 10, 0, 10)
 				ValueLabel.Position = UDim2.new(0, MainSize.X + 10, 0, 5)
-			until centruz == nil or centruz.Stopped
+			until quintus == nil or quintus.Stopped
 		end)
 
 		--[[local UpdateText = LPH_NO_VIRTUALIZE(function()
@@ -3447,7 +3447,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 			end
 
 			if Signal:GetValue() then
-				centruz.PlayAnimate(MovingFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(MovingFrame, quintus.ManualTween, {
 					Size = UDim2.new(GetModalSize(), 0, 1, 0),
 				})
 			end
@@ -3455,13 +3455,13 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 			--UpdateText()
 		end)
 
-		centruz:Clean(ValueLabel.Focused:Connect(LPH_NO_VIRTUALIZE(function()
+		quintus:Clean(ValueLabel.Focused:Connect(LPH_NO_VIRTUALIZE(function()
 			ValueLabel.Text = tostring(Config.Default or ValueLabel.Text)
 		end)))
-		centruz:Clean(ValueLabel.FocusLost:Connect(LPH_NO_VIRTUALIZE(function()
-			local OutVal = centruz:ParseNumber(ValueLabel.Text, true)
+		quintus:Clean(ValueLabel.FocusLost:Connect(LPH_NO_VIRTUALIZE(function()
+			local OutVal = quintus:ParseNumber(ValueLabel.Text, true)
 			if OutVal then
-				local Value = centruz.Rounding(OutVal, Config.Rounding)
+				local Value = quintus.Rounding(OutVal, Config.Rounding)
 
 				if Value then
 					Config.Default = Value
@@ -3483,11 +3483,11 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 			local SizeScale =
 				math.clamp(((Input.Position.X - SlideBox.AbsolutePosition.X) / SlideBox.AbsoluteSize.X), 0, 1)
 			local Main = ((Config.Max - Config.Min) * SizeScale) + Config.Min
-			local Value = centruz.Rounding(Main, Config.Rounding)
+			local Value = quintus.Rounding(Main, Config.Rounding)
 			local PositionX = UDim2.fromScale(SizeScale, 1)
 			local Size = (Value - Config.Min) / (Config.Max - Config.Min)
 
-			centruz.PlayAnimate(MovingFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(MovingFrame, quintus.ManualTween, {
 				Size = UDim2.new(Size, 0, 1, 0),
 			})
 
@@ -3505,7 +3505,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end)
 
 		do
-			centruz:Clean(SlideBox.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(Input)
+			quintus:Clean(SlideBox.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(Input)
 				if
 					Input.UserInputType == Enum.UserInputType.MouseButton1
 					or Input.UserInputType == Enum.UserInputType.Touch
@@ -3515,13 +3515,13 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 				end
 			end)))
 
-			centruz:Clean(SlideBox.InputEnded:Connect(LPH_NO_VIRTUALIZE(function(Input)
+			quintus:Clean(SlideBox.InputEnded:Connect(LPH_NO_VIRTUALIZE(function(Input)
 				if
 					Input.UserInputType == Enum.UserInputType.MouseButton1
 					or Input.UserInputType == Enum.UserInputType.Touch
 				then
 					if UserInputService.TouchEnabled then
-						if not centruz:IsMouseOverFrame(SlideBox) then
+						if not quintus:IsMouseOverFrame(SlideBox) then
 							IsHold = false
 						end
 					else
@@ -3530,14 +3530,14 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 				end
 			end)))
 
-			centruz:Clean(UserInputService.InputChanged:Connect(function(Input)
+			quintus:Clean(UserInputService.InputChanged:Connect(function(Input)
 				if IsHold then
 					if
 						Input.UserInputType == Enum.UserInputType.MouseMovement
 						or Input.UserInputType == Enum.UserInputType.Touch
 					then
 						if UserInputService.TouchEnabled then
-							if not centruz:IsMouseOverFrame(SlideBox) then
+							if not quintus:IsMouseOverFrame(SlideBox) then
 								IsHold = false
 							else
 								Update(Input)
@@ -3572,7 +3572,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end
 
 		if Config.Option then
-			Slider.Option = centruz:CreateOption(LabelIcon).Option
+			Slider.Option = quintus:CreateOption(LabelIcon).Option
 		end
 
 		function Slider:GetValue()
@@ -3589,7 +3589,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end
 
 		if Flag then
-			centruz.Flags[Flag] = Slider
+			quintus.Flags[Flag] = Slider
 		end
 
 		return Slider
@@ -3625,26 +3625,26 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end
 		MainLabel.Size = UDim2.new(1, 0, 1, 0)
 		MainLabel.ZIndex = Block.ZIndex + 10
-		MainLabel.Font = centruz.CurrentFont.Bd
+		MainLabel.Font = quintus.CurrentFont.Bd
 		MainLabel.RichText = true
 		MainLabel.Text = Text
-		MainLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		MainLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		MainLabel.TextSize = 11.000
 		MainLabel.TextTransparency = 0.250
 		MainLabel.TextYAlignment = Enum.TextYAlignment.Top
 		MainLabel.TextWrapped = true
 	
-		centruz:AddToRegisiteryFont(MainLabel, "Bd")
+		quintus:AddToRegisiteryFont(MainLabel, "Bd")
 
 		local Label = {}
 
 		Label.SetRender = LPH_NO_VIRTUALIZE(function(value)
 			if value then
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 0.250,
 				})
 			else
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 			end
@@ -3664,7 +3664,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 				)
 
 				LabelFrame.Size = UDim2.new(1, -5, 0, Text.Y + 5)
-			until centruz == nil or centruz.Stopped
+			until quintus == nil or quintus.Stopped
 		end)
 
 		function Label:SetText(text)
@@ -3721,11 +3721,11 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 
 		Image.SetRender = LPH_NO_VIRTUALIZE(function(value)
 			if value then
-				centruz.PlayAnimate(MainImage, centruz.ManualTween, {
+				quintus.PlayAnimate(MainImage, quintus.ManualTween, {
 					ImageTransparency = 0,
 				})
 			else
-				centruz.PlayAnimate(MainImage, centruz.ManualTween, {
+				quintus.PlayAnimate(MainImage, quintus.ManualTween, {
 					ImageTransparency = 1,
 				})
 			end
@@ -3746,7 +3746,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 	end
 
 	function Items:AddKeybind(Flag: string, Config)
-		Config = centruz:ProcessParams(Config, {
+		Config = quintus:ProcessParams(Config, {
 			Title = "Keybind",
 			Default = nil,
 			Callback = EmptyFunction,
@@ -3788,19 +3788,19 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		MainLabel.Position = UDim2.new(0, 3, 0, 5)
 		MainLabel.Size = UDim2.new(0, 70, 0, 10)
 		MainLabel.ZIndex = Block.ZIndex + 10
-		MainLabel.Font = centruz.CurrentFont.Bd
+		MainLabel.Font = quintus.CurrentFont.Bd
 		MainLabel.Text = Config.Title
-		MainLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		MainLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		MainLabel.TextSize = 12.000
 		MainLabel.TextTransparency = 0.5
 		MainLabel.TextXAlignment = Enum.TextXAlignment.Left
 	
-		centruz:AddToRegisiteryFont(MainLabel, "Bd")
+		quintus:AddToRegisiteryFont(MainLabel, "Bd")
 
 		BindableBox.Name = "BindableBox"
 		BindableBox.Parent = KeybindFrame
 		BindableBox.AnchorPoint = Vector2.new(1, 0)
-		BindableBox.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+		BindableBox.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 		BindableBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		BindableBox.BorderSizePixel = 0
 		BindableBox.Position = UDim2.new(1, -3, 0, 3)
@@ -3810,9 +3810,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		UICorner.CornerRadius = UDim.new(0, 4)
 		UICorner.Parent = BindableBox
 
-		UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke.Parent = BindableBox
-		UIStroke.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 		ValueLabel.Name = "ValueLabel"
 		ValueLabel.Parent = BindableBox
@@ -3824,45 +3824,45 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		ValueLabel.Position = UDim2.new(0.5, 0, 0.5, 0)
 		ValueLabel.Size = UDim2.new(1, 0, 0.699999988, 0)
 		ValueLabel.ZIndex = Block.ZIndex + 13
-		ValueLabel.Font = centruz.CurrentFont.Bd
+		ValueLabel.Font = quintus.CurrentFont.Bd
 		ValueLabel.Text = "Key: " .. Keybind.Parse(Config.Default)
-		ValueLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		ValueLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		ValueLabel.TextSize = 11.000
 		ValueLabel.TextTransparency = 0.500
 	
-		centruz:AddToRegisiteryFont(ValueLabel, "Bd")
+		quintus:AddToRegisiteryFont(ValueLabel, "Bd")
 
 		Keybind.SetRender = LPH_NO_VIRTUALIZE(function(value)
 			if value then
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 0.5,
 				})
 
-				centruz.PlayAnimate(BindableBox, centruz.ManualTween, {
+				quintus.PlayAnimate(BindableBox, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 
-				centruz.PlayAnimate(ValueLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(ValueLabel, quintus.ManualTween, {
 					TextTransparency = 0.500,
 				})
 			else
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(BindableBox, centruz.ManualTween, {
+				quintus.PlayAnimate(BindableBox, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 					Transparency = 1,
 				})
 
-				centruz.PlayAnimate(ValueLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(ValueLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 			end
@@ -3876,7 +3876,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 				Vector2.new(math.huge, math.huge)
 			)
 
-			centruz.PlayAnimate(BindableBox, centruz.ManualTween, {
+			quintus.PlayAnimate(BindableBox, quintus.ManualTween, {
 				Size = UDim2.new(0, size.X + 15, 0, 15),
 			})
 		end)
@@ -3888,7 +3888,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end)
 
 		local IsBinding = false
-		local binda = centruz:CreateInput(BindableBox, function()
+		local binda = quintus:CreateInput(BindableBox, function()
 			if IsBinding then
 				return
 			end
@@ -3938,14 +3938,14 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 			Config.Callback(KeyName)
 		end)
 
-		centruz:Clean(binda.MouseEnter:Connect(LPH_NO_VIRTUALIZE(function()
-			centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+		quintus:Clean(binda.MouseEnter:Connect(LPH_NO_VIRTUALIZE(function()
+			quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 				TextTransparency = 0.250,
 			})
 		end)))
 
-		centruz:Clean(binda.MouseLeave:Connect(LPH_NO_VIRTUALIZE(function()
-			centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+		quintus:Clean(binda.MouseLeave:Connect(LPH_NO_VIRTUALIZE(function()
+			quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 				TextTransparency = 0.5,
 			})
 		end)))
@@ -3977,22 +3977,22 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end
 
 		if Flag then
-			centruz.Flags[Flag] = Keybind
+			quintus.Flags[Flag] = Keybind
 		end
 
 		return Keybind
 	end
 
 	function Items:AddColorPicker(Flag: string, Config)
-		Config = centruz:ProcessParams(Config, {
+		Config = quintus:ProcessParams(Config, {
 			Title = "ColorPicker",
-			Default = centruz.ThemeColor[centruz.CurrentTheme].Text,
+			Default = quintus.ThemeColor[quintus.CurrentTheme].Text,
 			Callback = EmptyFunction,
 		})
 
 		local ParseColor = LPH_NO_VIRTUALIZE(function(val)
 			if not val then
-				return centruz.ThemeColor[centruz.CurrentTheme].Text
+				return quintus.ThemeColor[quintus.CurrentTheme].Text
 			end
 
 			if typeof(val) == "Color3" then
@@ -4007,7 +4007,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 				end
 			end
 
-			return centruz.ThemeColor[centruz.CurrentTheme].Text
+			return quintus.ThemeColor[quintus.CurrentTheme].Text
 		end)
 
 		local ColorPicker = {}
@@ -4035,14 +4035,14 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		MainLabel.Position = UDim2.new(0, 3, 0, 5)
 		MainLabel.Size = UDim2.new(0, 70, 0, 10)
 		MainLabel.ZIndex = Block.ZIndex + 10
-		MainLabel.Font = centruz.CurrentFont.Bd
+		MainLabel.Font = quintus.CurrentFont.Bd
 		MainLabel.Text = Config.Title
-		MainLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		MainLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		MainLabel.TextSize = 12.000
 		MainLabel.TextTransparency = 0.250
 		MainLabel.TextXAlignment = Enum.TextXAlignment.Left
 	
-		centruz:AddToRegisiteryFont(MainLabel, "Bd")
+		quintus:AddToRegisiteryFont(MainLabel, "Bd")
 
 		ColorBox.Name = "ColorBox"
 		ColorBox.Parent = ColorPickerFrame
@@ -4057,45 +4057,45 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		UICorner.CornerRadius = UDim.new(0, 4)
 		UICorner.Parent = ColorBox
 
-		UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke.Parent = ColorBox
-		UIStroke.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
-		centruz:Clean(ColorPickerFrame.MouseEnter:Connect(LPH_NO_VIRTUALIZE(function()
-			centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+		quintus:Clean(ColorPickerFrame.MouseEnter:Connect(LPH_NO_VIRTUALIZE(function()
+			quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 				TextTransparency = 0.250,
 			})
 		end)))
 
-		centruz:Clean(ColorPickerFrame.MouseLeave:Connect(LPH_NO_VIRTUALIZE(function()
-			centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+		quintus:Clean(ColorPickerFrame.MouseLeave:Connect(LPH_NO_VIRTUALIZE(function()
+			quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 				TextTransparency = 0.5,
 			})
 		end)))
 
 		ColorPicker.SetRender = LPH_NO_VIRTUALIZE(function(value)
 			if value then
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 0.5,
 				})
 
-				centruz.PlayAnimate(ColorBox, centruz.ManualTween, {
+				quintus.PlayAnimate(ColorBox, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 			else
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(ColorBox, centruz.ManualTween, {
+				quintus.PlayAnimate(ColorBox, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 					Transparency = 1,
 				})
 			end
@@ -4104,7 +4104,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		ColorPicker.SetRender(Signal:GetValue())
 		Signal:Connect(ColorPicker.SetRender)
 
-		local Block = centruz:CreateColorPicker(ColorBox)
+		local Block = quintus:CreateColorPicker(ColorBox)
 
 		Config.Default = ParseColor(Config.Default)
 
@@ -4141,14 +4141,14 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end
 
 		if Flag then
-			centruz.Flags[Flag] = ColorPicker
+			quintus.Flags[Flag] = ColorPicker
 		end
 
 		return ColorPicker
 	end
 
 	function Items:AddDropdown(Flag: string, Config)
-		Config = centruz:ProcessParams(Config, {
+		Config = quintus:ProcessParams(Config, {
 			Title = "Dropdown",
 			Multi = false,
 			Values = {},
@@ -4186,19 +4186,19 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		MainLabel.Position = UDim2.new(0, 3, 0, 5)
 		MainLabel.Size = UDim2.new(0, 70, 0, 10)
 		MainLabel.ZIndex = Block.ZIndex + 10
-		MainLabel.Font = centruz.CurrentFont.Bd
+		MainLabel.Font = quintus.CurrentFont.Bd
 		MainLabel.Text = Config.Title
-		MainLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		MainLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		MainLabel.TextSize = 12.000
 		MainLabel.TextTransparency = 0.250
 		MainLabel.TextXAlignment = Enum.TextXAlignment.Left
 	
-		centruz:AddToRegisiteryFont(MainLabel, "Bd")
+		quintus:AddToRegisiteryFont(MainLabel, "Bd")
 
 		SelectionBox.Name = "SelectionBox"
 		SelectionBox.Parent = DropdownFrame
 		SelectionBox.AnchorPoint = Vector2.new(0.5, 1)
-		SelectionBox.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+		SelectionBox.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 		SelectionBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		SelectionBox.BorderSizePixel = 0
 		SelectionBox.Position = UDim2.new(0.5, 0, 1, -6)
@@ -4208,9 +4208,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		UICorner.CornerRadius = UDim.new(0, 5)
 		UICorner.Parent = SelectionBox
 
-		UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke.Parent = SelectionBox
-		UIStroke.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 		ValueLabel.Name = "ValueLabel"
 		ValueLabel.Parent = SelectionBox
@@ -4222,14 +4222,14 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		ValueLabel.Position = UDim2.new(0, 5, 0.5, 0)
 		ValueLabel.Size = UDim2.new(1, 0, 0.699999988, 0)
 		ValueLabel.ZIndex = Block.ZIndex + 13
-		ValueLabel.Font = centruz.CurrentFont.Bd
-		ValueLabel.Text = centruz:DataParser(Config.Default)
-		ValueLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		ValueLabel.Font = quintus.CurrentFont.Bd
+		ValueLabel.Text = quintus:DataParser(Config.Default)
+		ValueLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		ValueLabel.TextSize = 11.000
 		ValueLabel.TextTransparency = 0.500
 		ValueLabel.TextXAlignment = Enum.TextXAlignment.Left
 	
-		centruz:AddToRegisiteryFont(ValueLabel, "Bd")
+		quintus:AddToRegisiteryFont(ValueLabel, "Bd")
 
 		DropdownTypeIcon.Name = "DropdownTypeIcon"
 		DropdownTypeIcon.Parent = SelectionBox
@@ -4242,9 +4242,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		DropdownTypeIcon.Size = UDim2.new(0, 14, 0, 14)
 		DropdownTypeIcon.SizeConstraint = Enum.SizeConstraint.RelativeYY
 		DropdownTypeIcon.ZIndex = Block.ZIndex + 12
-		DropdownTypeIcon.FontFace = centruz.BuiltInBold
+		DropdownTypeIcon.FontFace = quintus.BuiltInBold
 		DropdownTypeIcon.Text = "chevron-small-down-bold"
-		DropdownTypeIcon.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		DropdownTypeIcon.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		DropdownTypeIcon.TextScaled = false
 		DropdownTypeIcon.TextSize = 12.000
 		DropdownTypeIcon.TextTransparency = 0.500
@@ -4267,9 +4267,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		LabelIcon.Size = UDim2.new(0, 14, 0, 14)
 		LabelIcon.SizeConstraint = Enum.SizeConstraint.RelativeYY
 		LabelIcon.ZIndex = Block.ZIndex + 12
-		LabelIcon.FontFace = centruz.BuiltInBold
+		LabelIcon.FontFace = quintus.BuiltInBold
 		LabelIcon.Text = "gear"
-		LabelIcon.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		LabelIcon.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		LabelIcon.TextScaled = true
 		LabelIcon.TextSize = 14.000
 		LabelIcon.TextTransparency = 0.500
@@ -4277,55 +4277,55 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		LabelIcon.Visible = Config.Option
 
 		local Dropdown = {}
-		local Regisitar = centruz:CreateDropdown(SelectionBox, DropdownTypeIcon, Config.SearchBar)
+		local Regisitar = quintus:CreateDropdown(SelectionBox, DropdownTypeIcon, Config.SearchBar)
 
 		Dropdown.SetRender = LPH_NO_VIRTUALIZE(function(Value)
 			if Value then
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 0.250,
 				})
 
-				centruz.PlayAnimate(SelectionBox, centruz.ManualTween, {
+				quintus.PlayAnimate(SelectionBox, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 
-				centruz.PlayAnimate(ValueLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(ValueLabel, quintus.ManualTween, {
 					TextTransparency = 0.500,
 				})
 
-				centruz.PlayAnimate(DropdownTypeIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(DropdownTypeIcon, quintus.ManualTween, {
 					TextTransparency = 0.500,
 				})
 
-				centruz.PlayAnimate(LabelIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(LabelIcon, quintus.ManualTween, {
 					TextTransparency = 0.500,
 				})
 			else
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(SelectionBox, centruz.ManualTween, {
+				quintus.PlayAnimate(SelectionBox, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 					Transparency = 1,
 				})
 
-				centruz.PlayAnimate(ValueLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(ValueLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(DropdownTypeIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(DropdownTypeIcon, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(LabelIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(LabelIcon, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 			end
@@ -4339,7 +4339,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		Regisitar.Callback = LPH_NO_VIRTUALIZE(function(data)
 			Config.Default = data
 
-			ValueLabel.Text = centruz:DataParser(Config.Default)
+			ValueLabel.Text = quintus:DataParser(Config.Default)
 
 			Config.Callback(Config.Default)
 		end)
@@ -4355,7 +4355,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		function Dropdown:SetValue(data)
 			Config.Default = data
 
-			ValueLabel.Text = centruz:DataParser(Config.Default)
+			ValueLabel.Text = quintus:DataParser(Config.Default)
 
 			Regisitar:SetDefault(Config.Default)
 			Regisitar:Generate()
@@ -4373,7 +4373,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end
 
 		if Config.Option then
-			Dropdown.Option = centruz:CreateOption(LabelIcon).Option
+			Dropdown.Option = quintus:CreateOption(LabelIcon).Option
 		end
 
 		Dropdown.Topic = MainLabel.Text
@@ -4382,7 +4382,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end
 
 		if Flag then
-			centruz.Flags[Flag] = Dropdown
+			quintus.Flags[Flag] = Dropdown
 		end
 
 		return Dropdown
@@ -4409,7 +4409,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		Box.Name = "Box"
 		Box.Parent = ButtonFrame
 		Box.AnchorPoint = Vector2.new(0.5, 0.5)
-		Box.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+		Box.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 		Box.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		Box.BorderSizePixel = 0
 		Box.Position = UDim2.new(0.5, 0, 0.5, 0)
@@ -4419,9 +4419,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		UICorner.CornerRadius = UDim.new(0, 7)
 		UICorner.Parent = Box
 
-		UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke.Parent = Box
-		UIStroke.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 		ValueLabel.Name = "ValueLabel"
 		ValueLabel.Parent = Box
@@ -4433,39 +4433,39 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		ValueLabel.Position = UDim2.new(0, 0, 0.5, 0)
 		ValueLabel.Size = UDim2.new(1, 0, 0.699999988, 0)
 		ValueLabel.ZIndex = Block.ZIndex + 13
-		ValueLabel.Font = centruz.CurrentFont.Bd
+		ValueLabel.Font = quintus.CurrentFont.Bd
 		ValueLabel.Text = Text
-		ValueLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		ValueLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		ValueLabel.TextSize = 11.000
 		ValueLabel.TextTransparency = 0.500
 	
-		centruz:AddToRegisiteryFont(ValueLabel, "Bd")
+		quintus:AddToRegisiteryFont(ValueLabel, "Bd")
 
 		local Button = {}
 
 		Button.SetRender = LPH_NO_VIRTUALIZE(function(value)
 			if value then
-				centruz.PlayAnimate(Box, centruz.ManualTween, {
+				quintus.PlayAnimate(Box, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 
-				centruz.PlayAnimate(ValueLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(ValueLabel, quintus.ManualTween, {
 					TextTransparency = 0.500,
 				})
 			else
-				centruz.PlayAnimate(Box, centruz.ManualTween, {
+				quintus.PlayAnimate(Box, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 					Transparency = 1,
 				})
 
-				centruz.PlayAnimate(ValueLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(ValueLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 			end
@@ -4474,21 +4474,21 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		Button.SetRender(Signal:GetValue())
 		Signal:Connect(Button.SetRender)
 
-		local root = centruz:CreateInput(
+		local root = quintus:CreateInput(
 			ButtonFrame,
 			LPH_NO_VIRTUALIZE(function()
 				task.spawn(Callback, Button)
 			end)
 		)
 
-		centruz:Clean(root.MouseEnter:Connect(function()
-			centruz.PlayAnimate(ValueLabel, centruz.ManualTween, {
+		quintus:Clean(root.MouseEnter:Connect(function()
+			quintus.PlayAnimate(ValueLabel, quintus.ManualTween, {
 				TextTransparency = 0.25,
 			})
 		end))
 
-		centruz:Clean(root.MouseLeave:Connect(function()
-			centruz.PlayAnimate(ValueLabel, centruz.ManualTween, {
+		quintus:Clean(root.MouseLeave:Connect(function()
+			quintus.PlayAnimate(ValueLabel, quintus.ManualTween, {
 				TextTransparency = 0.500,
 			})
 		end))
@@ -4508,14 +4508,14 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 
 		if not notFlag then
 			gbFlag = gbFlag + 1
-			centruz.ButtonFlags[tostring(gbFlag)] = Button
+			quintus.ButtonFlags[tostring(gbFlag)] = Button
 		end
 
 		return Button
 	end
 
 	function Items:AddTextbox(Flag: string, Config, NotSaveData: boolean)
-		Config = centruz:ProcessParams(Config, {
+		Config = quintus:ProcessParams(Config, {
 			Title = "Textbox",
 			Default = "",
 			Placeholder = "",
@@ -4549,19 +4549,19 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		MainLabel.Position = UDim2.new(0, 3, 0, 5)
 		MainLabel.Size = UDim2.new(0, 70, 0, 10)
 		MainLabel.ZIndex = Block.ZIndex + 10
-		MainLabel.Font = centruz.CurrentFont.Bd
+		MainLabel.Font = quintus.CurrentFont.Bd
 		MainLabel.Text = Config.Title
-		MainLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		MainLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		MainLabel.TextSize = 12.000
 		MainLabel.TextTransparency = 0.250
 		MainLabel.TextXAlignment = Enum.TextXAlignment.Left
 	
-		centruz:AddToRegisiteryFont(MainLabel, "Bd")
+		quintus:AddToRegisiteryFont(MainLabel, "Bd")
 
 		FrameBox.Name = "FrameBox"
 		FrameBox.Parent = TextboxFrame
 		FrameBox.AnchorPoint = Vector2.new(0.5, 1)
-		FrameBox.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Items
+		FrameBox.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Items
 		FrameBox.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		FrameBox.BorderSizePixel = 0
 		FrameBox.Position = UDim2.new(0.5, 0, 1, -1)
@@ -4571,9 +4571,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		UICorner.CornerRadius = UDim.new(0, 6)
 		UICorner.Parent = FrameBox
 
-		UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke.Parent = FrameBox
-		UIStroke.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 		TextBox.Parent = FrameBox
 		TextBox.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -4585,15 +4585,15 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		TextBox.Size = UDim2.new(1, -10, 1, -2)
 		TextBox.ZIndex = Block.ZIndex + 13
 		TextBox.ClearTextOnFocus = false
-		TextBox.Font = centruz.CurrentFont.Bd
+		TextBox.Font = quintus.CurrentFont.Bd
 		TextBox.PlaceholderText = Config.Placeholder
 		TextBox.Text = tostring(Config.Default)
-		TextBox.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		TextBox.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		TextBox.TextSize = 12.000
 		TextBox.TextTransparency = 0.250
 		TextBox.TextXAlignment = Enum.TextXAlignment.Left
 	
-		centruz:AddToRegisiteryFont(TextBox, "Bd")
+		quintus:AddToRegisiteryFont(TextBox, "Bd")
 
 		LabelIcon.Name = "LabelIcon"
 		LabelIcon.Parent = TextboxFrame
@@ -4606,9 +4606,9 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		LabelIcon.Size = UDim2.new(0, 14, 0, 14)
 		LabelIcon.SizeConstraint = Enum.SizeConstraint.RelativeYY
 		LabelIcon.ZIndex = Block.ZIndex + 12
-		LabelIcon.FontFace = centruz.BuiltInBold
+		LabelIcon.FontFace = quintus.BuiltInBold
 		LabelIcon.Text = "gear"
-		LabelIcon.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		LabelIcon.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		LabelIcon.TextScaled = true
 		LabelIcon.TextSize = 14.000
 		LabelIcon.TextTransparency = 0.500
@@ -4619,43 +4619,43 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 
 		TextInput.SetRender = LPH_NO_VIRTUALIZE(function(Value)
 			if Value then
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 0.250,
 				})
 
-				centruz.PlayAnimate(FrameBox, centruz.ManualTween, {
+				quintus.PlayAnimate(FrameBox, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 
-				centruz.PlayAnimate(TextBox, centruz.ManualTween, {
+				quintus.PlayAnimate(TextBox, quintus.ManualTween, {
 					TextTransparency = 0.250,
 				})
 
-				centruz.PlayAnimate(LabelIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(LabelIcon, quintus.ManualTween, {
 					TextTransparency = 0.500,
 				})
 			else
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(FrameBox, centruz.ManualTween, {
+				quintus.PlayAnimate(FrameBox, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 					Transparency = 1,
 				})
 
-				centruz.PlayAnimate(TextBox, centruz.ManualTween, {
+				quintus.PlayAnimate(TextBox, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 
-				centruz.PlayAnimate(LabelIcon, centruz.ManualTween, {
+				quintus.PlayAnimate(LabelIcon, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 			end
@@ -4664,8 +4664,8 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		TextInput.SetRender(Signal:GetValue())
 		Signal:Connect(TextInput.SetRender)
 
-		centruz:Clean(TextBox:GetPropertyChangedSignal("Text"):Connect(LPH_NO_VIRTUALIZE(function()
-			local sss = centruz:ParseNumber(TextBox.Text, Config.Numeric)
+		quintus:Clean(TextBox:GetPropertyChangedSignal("Text"):Connect(LPH_NO_VIRTUALIZE(function()
+			local sss = quintus:ParseNumber(TextBox.Text, Config.Numeric)
 
 			if sss then
 				if not(NotSaveData) then Config.Default = sss end
@@ -4674,7 +4674,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end)))
 
 		if Config.Option then
-			TextInput.Option = centruz:CreateOption(LabelIcon).Option
+			TextInput.Option = quintus:CreateOption(LabelIcon).Option
 		end
 
 		function TextInput:SetValue(d)
@@ -4697,7 +4697,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 		end
 
 		if Flag then
-			centruz.Flags[Flag] = TextInput
+			quintus.Flags[Flag] = TextInput
 		end
 
 		return TextInput
@@ -4706,7 +4706,7 @@ function centruz:RegisiterItems(Block: Frame, Signal)
 	return Items
 end
 
-function centruz:ParseNumber(text, Numeric)
+function quintus:ParseNumber(text, Numeric)
 	if not text then
 		return ""
 	end
@@ -4724,7 +4724,7 @@ function centruz:ParseNumber(text, Numeric)
 	return text
 end
 
-function centruz:DataParser(data)
+function quintus:DataParser(data)
 	if typeof(data) == "table" then
 		local main_concat = {}
 
@@ -4744,11 +4744,11 @@ function centruz:DataParser(data)
 	return tostring(data or "None")
 end
 
-function centruz:RegisiterTab(LeftScroll: ScrollingFrame, RightScroll: ScrollingFrame, Signal, ScopeFrame: Frame)
+function quintus:RegisiterTab(LeftScroll: ScrollingFrame, RightScroll: ScrollingFrame, Signal, ScopeFrame: Frame)
 	local Tab = {}
 
 	function Tab:AddSection(SectionConfig)
-		SectionConfig = centruz:ProcessParams(SectionConfig, {
+		SectionConfig = quintus:ProcessParams(SectionConfig, {
 			Title = "Section",
 			Position = "left",
 		})
@@ -4769,7 +4769,7 @@ function centruz:RegisiterTab(LeftScroll: ScrollingFrame, RightScroll: Scrolling
 
 		SectionFrame.Name = "SectionFrame"
 		SectionFrame.Parent = MainInternalParent
-		SectionFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Second
+		SectionFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Second
 		SectionFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		SectionFrame.BorderSizePixel = 0
 		SectionFrame.Size = UDim2.new(1, -10, 0, 0)
@@ -4798,7 +4798,7 @@ function centruz:RegisiterTab(LeftScroll: ScrollingFrame, RightScroll: Scrolling
 		HeaderFrame.Parent = SectionFrame
 		HeaderFrame.Active = true
 		HeaderFrame.AnchorPoint = Vector2.new(0.5, 0)
-		HeaderFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Third
+		HeaderFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Third
 		HeaderFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		HeaderFrame.BorderSizePixel = 0
 		HeaderFrame.ClipsDescendants = true
@@ -4812,7 +4812,7 @@ function centruz:RegisiterTab(LeftScroll: ScrollingFrame, RightScroll: Scrolling
 		OuitlineFrame.Parent = HeaderFrame
 		OuitlineFrame.Active = true
 		OuitlineFrame.AnchorPoint = Vector2.new(0.5, 0)
-		OuitlineFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Third
+		OuitlineFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Third
 		OuitlineFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		OuitlineFrame.BorderSizePixel = 0
 		OuitlineFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
@@ -4822,15 +4822,15 @@ function centruz:RegisiterTab(LeftScroll: ScrollingFrame, RightScroll: Scrolling
 		StrokeFrame.Name = "StrokeFrame"
 		StrokeFrame.Parent = HeaderFrame
 		StrokeFrame.AnchorPoint = Vector2.new(0.5, 1)
-		StrokeFrame.BackgroundColor3 = centruz.AccentColor
+		StrokeFrame.BackgroundColor3 = quintus.AccentColor
 		StrokeFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		StrokeFrame.BorderSizePixel = 0
 		StrokeFrame.Position = UDim2.new(0.5, 0, 1, 0)
 		StrokeFrame.Size = UDim2.new(1, 0, 0, 1)
 		StrokeFrame.ZIndex = MainInternalParent.ZIndex + 11
-		StrokeFrame.Visible = centruz.StrokeFrame
+		StrokeFrame.Visible = quintus.StrokeFrame
 
-		centruz:AddToRegisiteryColor(StrokeFrame, "BackgroundColor3")
+		quintus:AddToRegisiteryColor(StrokeFrame, "BackgroundColor3")
 
 		MainLabel.Name = "MainLabel"
 		MainLabel.Parent = HeaderFrame
@@ -4841,14 +4841,14 @@ function centruz:RegisiterTab(LeftScroll: ScrollingFrame, RightScroll: Scrolling
 		MainLabel.Position = UDim2.new(0, 5, 0.18, 0)
 		MainLabel.Size = UDim2.new(1, -5, 0, 12)
 		MainLabel.ZIndex = MainInternalParent.ZIndex + 9
-		MainLabel.Font = centruz.CurrentFont.Bd
+		MainLabel.Font = quintus.CurrentFont.Bd
 		MainLabel.Text = SectionConfig.Title
-		MainLabel.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		MainLabel.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		MainLabel.TextSize = 11.000
 		MainLabel.TextTransparency = 0.200
 		MainLabel.TextXAlignment = Enum.TextXAlignment.Left
 	
-		centruz:AddToRegisiteryFont(MainLabel, "Bd")
+		quintus:AddToRegisiteryFont(MainLabel, "Bd")
 
 		ElementFame.Name = "ElementFame"
 		ElementFame.Parent = SectionFrame
@@ -4874,85 +4874,85 @@ function centruz:RegisiterTab(LeftScroll: ScrollingFrame, RightScroll: Scrolling
 		SpaceFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		SpaceFrame.BorderSizePixel = 0
 
-		UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke.Parent = SectionFrame
-		UIStroke.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 		local UpdateScale = LPH_NO_VIRTUALIZE(function()
-			centruz.PlayAnimate(SectionFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(SectionFrame, quintus.ManualTween, {
 				Size = UDim2.new(1, -10, 0, math.max(UIListLayout.AbsoluteContentSize.Y + 35, 25)),
 			})
 		end)
 
 		UpdateScale()
 
-		centruz:Clean(UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(UpdateScale))
+		quintus:Clean(UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(UpdateScale))
 
-		local MainElements = centruz:RegisiterItems(ElementFame, Signal)
+		local MainElements = quintus:RegisiterItems(ElementFame, Signal)
 
 		MainElements.SetRender = LPH_NO_VIRTUALIZE(function(value)
 			if value then
-				centruz.PlayAnimate(SectionFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(SectionFrame, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(ShadowLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(ShadowLabel, quintus.ManualTween, {
 					ImageTransparency = 0.8,
 				})
 
-				centruz.PlayAnimate(HeaderFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(HeaderFrame, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(OuitlineFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(OuitlineFrame, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(StrokeFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(StrokeFrame, quintus.ManualTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-					Transparency = (centruz.Stroke and 0) or 1
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+					Transparency = (quintus.Stroke and 0) or 1
 				})
 
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 0.200,
 				})
 
-				centruz.PlayAnimate(ScopeFrame, centruz.SlowyTween, {
+				quintus.PlayAnimate(ScopeFrame, quintus.SlowyTween, {
 					Position = UDim2.new(ScopeFrame.Position.X.Scale, ScopeFrame.Position.X.Offset, 0.5, ScopeFrame.Position.Y.Offset),
 				})
 			else
-				centruz.PlayAnimate(ScopeFrame, centruz.SlowyTween, {
+				quintus.PlayAnimate(ScopeFrame, quintus.SlowyTween, {
 					Position = UDim2.new(ScopeFrame.Position.X.Scale, ScopeFrame.Position.X.Offset, 0.525, ScopeFrame.Position.Y.Offset),
 				})
 
-				centruz.PlayAnimate(SectionFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(SectionFrame, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(ShadowLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(ShadowLabel, quintus.ManualTween, {
 					ImageTransparency = 1,
 				})
 
-				centruz.PlayAnimate(HeaderFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(HeaderFrame, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(OuitlineFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(OuitlineFrame, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(StrokeFrame, centruz.ManualTween, {
+				quintus.PlayAnimate(StrokeFrame, quintus.ManualTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+				quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 					Transparency = 1,
 				})
 
-				centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+				quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 					TextTransparency = 1,
 				})
 			end
@@ -4980,7 +4980,7 @@ function centruz:RegisiterTab(LeftScroll: ScrollingFrame, RightScroll: Scrolling
 	return Tab
 end
 
-function centruz:CreateNotification()
+function quintus:CreateNotification()
     function Create_Ripple(Parent)
         Parent.ClipsDescendants = true
 
@@ -5076,7 +5076,7 @@ function centruz:CreateNotification()
 
         Notification.Name = "Notification"
         Notification.Parent = Block
-        Notification.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Main
+        Notification.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Main
         Notification.BorderColor3 = Color3.fromRGB(0, 0, 0)
         Notification.BorderSizePixel = 0
         Notification.ClipsDescendants = true
@@ -5092,10 +5092,10 @@ function centruz:CreateNotification()
         Frame.ZIndex = 58
 
         UIGradient.Color = ColorSequence.new{
-            ColorSequenceKeypoint.new(0.00, (centruz.AccentColor or Color3.fromRGB(0, 255, 132))),
-            ColorSequenceKeypoint.new(0.50, (centruz.AccentColor or Color3.fromRGB(0, 255, 132))),
-            ColorSequenceKeypoint.new(0.90, centruz.ThemeColor[centruz.CurrentTheme].Main),
-            ColorSequenceKeypoint.new(1.00, centruz.ThemeColor[centruz.CurrentTheme].Main)
+            ColorSequenceKeypoint.new(0.00, (quintus.AccentColor or Color3.fromRGB(0, 255, 132))),
+            ColorSequenceKeypoint.new(0.50, (quintus.AccentColor or Color3.fromRGB(0, 255, 132))),
+            ColorSequenceKeypoint.new(0.90, quintus.ThemeColor[quintus.CurrentTheme].Main),
+            ColorSequenceKeypoint.new(1.00, quintus.ThemeColor[quintus.CurrentTheme].Main)
         };UIGradient.Parent = Frame
 
         UICorner.CornerRadius = UDim.new(0, 4)
@@ -5128,13 +5128,13 @@ function centruz:CreateNotification()
             Icon.Position = UDim2.new(0, 6, 0, 4)
             Icon.Size = UDim2.new(0, 14, 0, 14)
             Icon.ZIndex = 8
-            Icon.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+            Icon.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
             Icon.TextScaled = true
             Icon.TextSize = 14.000
             Icon.TextWrapped = true
             Icon.ZIndex = 100
 
-            centruz:SetIconMode(Icon, setup.Icon)
+            quintus:SetIconMode(Icon, setup.Icon)
         end
 
         HeadText.Name = "HeadText"
@@ -5147,14 +5147,14 @@ function centruz:CreateNotification()
         HeadText.Position = UDim2.new(0.5, 0, 0, 1)
         HeadText.Size = UDim2.new(0.975000024, 0, 0, 13)
         HeadText.ZIndex = 60
-        HeadText.Font = centruz.CurrentFont.Bd
+        HeadText.Font = quintus.CurrentFont.Bd
         HeadText.Text = setup.Title
-        HeadText.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+        HeadText.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
         HeadText.TextSize = 14.000
         HeadText.TextWrapped = true
         HeadText.TextXAlignment = Enum.TextXAlignment.Left
 	
-		centruz:AddToRegisiteryFont(HeadText, "Bd")
+		quintus:AddToRegisiteryFont(HeadText, "Bd")
 
         if setup.Description then
             DescriptionText.Name = "DescriptionText"
@@ -5167,15 +5167,15 @@ function centruz:CreateNotification()
             DescriptionText.Position = UDim2.new(0.5, 0, 0, 22)
             DescriptionText.Size = UDim2.new(0.975000024, 0, 0, 15)
             DescriptionText.ZIndex = 59
-            DescriptionText.Font = centruz.CurrentFont.Bd
+            DescriptionText.Font = quintus.CurrentFont.Bd
             DescriptionText.Text = setup.Description
-            DescriptionText.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+            DescriptionText.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
             DescriptionText.TextSize = 14.000
             DescriptionText.TextTransparency = 0.400
             DescriptionText.TextWrapped = true
             DescriptionText.TextXAlignment = Enum.TextXAlignment.Left
 	
-			centruz:AddToRegisiteryFont(DescriptionText, "Bd")
+			quintus:AddToRegisiteryFont(DescriptionText, "Bd")
         end;
 
         if setup.Dialog then
@@ -5270,7 +5270,7 @@ function centruz:CreateNotification()
 
                 DialogButton.Name = "DialogButton"
                 DialogButton.Parent = Dialog
-                DialogButton.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Main
+                DialogButton.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Main
                 DialogButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
                 DialogButton.BorderSizePixel = 0
                 DialogButton.Size = UDim2.fromOffset(120,20)
@@ -5282,19 +5282,19 @@ function centruz:CreateNotification()
                 Button.Name = "Button"
                 Button.Parent = DialogButton
                 Button.AnchorPoint = Vector2.new(0.5, 0.5)
-                Button.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Main
+                Button.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Main
                 Button.BackgroundTransparency = 1.000
                 Button.BorderColor3 = Color3.fromRGB(0, 0, 0)
                 Button.BorderSizePixel = 0
                 Button.Position = UDim2.new(0.5, 0, 0.5, 0)
                 Button.Size = UDim2.new(1, 0, 0.600000024, 0)
                 Button.ZIndex = 62
-                Button.Font = centruz.CurrentFont.Bd
+                Button.Font = quintus.CurrentFont.Bd
                 Button.Text = text
-                Button.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+                Button.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
                 Button.TextSize = 14.000
 	
-				centruz:AddToRegisiteryFont(Button, "Bd")
+				quintus:AddToRegisiteryFont(Button, "Bd")
 
                 local textsize = TextService:GetTextSize(
                     Button.Text,
@@ -5310,17 +5310,17 @@ function centruz:CreateNotification()
                     }):Play()
 
                     TweenService:Create(Button , TweenInfo.new(0.1),{
-                        TextColor3 = centruz.AccentColor
+                        TextColor3 = quintus.AccentColor
                     }):Play()
                 end)
 
                 Button.MouseLeave:Connect(function()
                     TweenService:Create(DialogButton , TweenInfo.new(0.1),{
-                        BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Main
+                        BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Main
                     }):Play()
 
                     TweenService:Create(Button , TweenInfo.new(0.1),{
-                        TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+                        TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
                     }):Play()
                 end)
 
@@ -5378,12 +5378,12 @@ function centruz:CreateNotification()
     return NotificationMeta;
 end;
 
-local GlobalNotify = centruz:CreateNotification()
+local GlobalNotify = quintus:CreateNotification()
 local GlobalWatermark = loadstring(getGit('Alchemy', 'ui/watermark.luau'))()
-centruz:Clean(GlobalWatermark)
+quintus:Clean(GlobalWatermark)
 
-function centruz:CreateWindow(Config)
-	Config = centruz:ProcessParams(Config, {
+function quintus:CreateWindow(Config)
+	Config = quintus:ProcessParams(Config, {
 		TabPosition = "Center", -- "Left" , "Center" , "Right"
 		WaitForLoad = false,
 	})
@@ -5391,9 +5391,9 @@ function centruz:CreateWindow(Config)
 	local Window = {
 		TabRegistry = {},
 		Status = true,
-		Size = centruz.RealSize,
+		Size = quintus.RealSize,
 		TabPosition = Config.TabPosition,
-		Signal = centruz:CreateSignal(true),
+		Signal = quintus:CreateSignal(true),
 		CurrentTab = 1,
 	}
 
@@ -5411,7 +5411,7 @@ function centruz:CreateWindow(Config)
 		else
 			writefile(
 				"alchemy/smartlogo_26/" .. id,
-				getGit('Alchemy', "ui/centruz/smart_logo.26/" .. id)
+				getGit('Alchemy', "ui/quintus/smart_logo.26/" .. id)
 			)
 			return getcustomasset("alchemy/smartlogo_26/" .. id)
 		end
@@ -5472,8 +5472,8 @@ function centruz:CreateWindow(Config)
 	local BackgroundImage = Instance.new("ImageLabel")
 	local BackgroundCorner = Instance.new("UICorner")
 
-	StrokeFrame.Visible = centruz.StrokeFrame
-	StrokeFrame_2.Visible = centruz.StrokeFrame
+	StrokeFrame.Visible = quintus.StrokeFrame
+	StrokeFrame_2.Visible = quintus.StrokeFrame
 
 	local TurnOffAllTab = LPH_NO_VIRTUALIZE(function(Index, Value)
 		Value:SetRender(false)
@@ -5489,93 +5489,93 @@ function centruz:CreateWindow(Config)
 				CurrentTab:SetRender(true)
 			end
 
-			centruz.PlayAnimate(MainFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(MainFrame, quintus.ManualTween, {
 				BackgroundTransparency = 0,
-				Size = centruz.RealSize,
+				Size = quintus.RealSize,
 			})
 
-			centruz.PlayAnimate(HeaderFrame, centruz.ManualTween, {
-				BackgroundTransparency = 0,
-			})
-
-			centruz.PlayAnimate(OuitlineFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(HeaderFrame, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(StrokeFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(OuitlineFrame, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(LogoImage, centruz.ManualTween, {
+			quintus.PlayAnimate(StrokeFrame, quintus.ManualTween, {
+				BackgroundTransparency = 0,
+			})
+
+			quintus.PlayAnimate(LogoImage, quintus.ManualTween, {
 				ImageTransparency = 0,
 			})
 
-			centruz.PlayAnimate(LogoImage2, centruz.ManualTween, {
+			quintus.PlayAnimate(LogoImage2, quintus.ManualTween, {
 				ImageTransparency = 0,
 			})
 
-			centruz.PlayAnimate(BottomFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(BottomFrame, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(ScrollingFrame, centruz.SlowyTween, {
+			quintus.PlayAnimate(ScrollingFrame, quintus.SlowyTween, {
 				Position = UDim2.fromScale(0.5, 0.5),
 			})
 
-			centruz.PlayAnimate(OuitlineFrame_2, centruz.ManualTween, {
+			quintus.PlayAnimate(OuitlineFrame_2, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(StrokeFrame_2, centruz.ManualTween, {
+			quintus.PlayAnimate(StrokeFrame_2, quintus.ManualTween, {
 				BackgroundTransparency = 0,
 			})
 
-			centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
-				Transparency = (centruz.Stroke and 0) or 1
+			quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
+				Transparency = (quintus.Stroke and 0) or 1
 			})
 		else
-			centruz.PlayAnimate(MainFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(MainFrame, quintus.ManualTween, {
 				BackgroundTransparency = 1,
-				Size = (centruz.RealSize + UDim2.fromOffset(-5, -5)),
+				Size = (quintus.RealSize + UDim2.fromOffset(-5, -5)),
 			})
 
-			centruz.PlayAnimate(HeaderFrame, centruz.ManualTween, {
-				BackgroundTransparency = 1,
-			})
-
-			centruz.PlayAnimate(OuitlineFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(HeaderFrame, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(StrokeFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(OuitlineFrame, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(LogoImage, centruz.ManualTween, {
+			quintus.PlayAnimate(StrokeFrame, quintus.ManualTween, {
+				BackgroundTransparency = 1,
+			})
+
+			quintus.PlayAnimate(LogoImage, quintus.ManualTween, {
 				ImageTransparency = 1,
 			})
 
-			centruz.PlayAnimate(LogoImage2, centruz.ManualTween, {
+			quintus.PlayAnimate(LogoImage2, quintus.ManualTween, {
 				ImageTransparency = 1,
 			})
 
-			centruz.PlayAnimate(BottomFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(BottomFrame, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(OuitlineFrame_2, centruz.ManualTween, {
+			quintus.PlayAnimate(OuitlineFrame_2, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(ScrollingFrame, centruz.ManualTween, {
+			quintus.PlayAnimate(ScrollingFrame, quintus.ManualTween, {
 				Position = UDim2.fromScale(0.5, 1.5),
 			})
 
-			centruz.PlayAnimate(StrokeFrame_2, centruz.ManualTween, {
+			quintus.PlayAnimate(StrokeFrame_2, quintus.ManualTween, {
 				BackgroundTransparency = 1,
 			})
 
-			centruz.PlayAnimate(UIStroke, centruz.ManualTween, {
+			quintus.PlayAnimate(UIStroke, quintus.ManualTween, {
 				Transparency = 1,
 			})
 
@@ -5585,30 +5585,30 @@ function centruz:CreateWindow(Config)
 		end
 	end)
 
-	centruz:Clean(MainFrame:GetPropertyChangedSignal("BackgroundTransparency"):Connect(LPH_NO_VIRTUALIZE(function()
+	quintus:Clean(MainFrame:GetPropertyChangedSignal("BackgroundTransparency"):Connect(LPH_NO_VIRTUALIZE(function()
 		if MainFrame.BackgroundTransparency > 0.9 then
 			MainFrame.Visible = false
 			MainFrame.Parent = nil
 		else
 			MainFrame.Visible = true
-			MainFrame.Parent = centruz.ScreenGui
+			MainFrame.Parent = quintus.ScreenGui
 		end
 	end)))
 
-	MainFrame.Name = centruz.RandomString()
-	MainFrame.Parent = centruz.ScreenGui
+	MainFrame.Name = quintus.RandomString()
+	MainFrame.Parent = quintus.ScreenGui
 	MainFrame.Active = true
 	MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
-	MainFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Main
+	MainFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Main
 	MainFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	MainFrame.BorderSizePixel = 0
 	MainFrame.ClipsDescendants = true
 	MainFrame.Position = UDim2.new(255, 0, 255, 0)
-	MainFrame.Size = centruz.RealSize
+	MainFrame.Size = quintus.RealSize
 
-	centruz.MainFrame = MainFrame
+	quintus.MainFrame = MainFrame
 
-	centruz.Drag(HeaderFrame, MainFrame, 0.05)
+	quintus.Drag(HeaderFrame, MainFrame, 0.05)
 
 	UICorner.Parent = MainFrame
 
@@ -5621,10 +5621,10 @@ function centruz:CreateWindow(Config)
 	BackgroundImage.Position = UDim2.new(0.499310344, 0, 0.5, 0)
 	BackgroundImage.Size = UDim2.new(1, 0, 1, 0)
 	BackgroundImage.Image = ""
-	BackgroundImage.Visible = centruz.BackgroundVisible
-	BackgroundImage.ImageTransparency = centruz.BackgroundOpacity
+	BackgroundImage.Visible = quintus.BackgroundVisible
+	BackgroundImage.ImageTransparency = quintus.BackgroundOpacity
 
-	centruz.BackgroundImage = BackgroundImage
+	quintus.BackgroundImage = BackgroundImage
 
 	BackgroundCorner.Parent = BackgroundImage
 	BackgroundCorner.CornerRadius = UDim.new(0, 12)
@@ -5633,7 +5633,7 @@ function centruz:CreateWindow(Config)
 	HeaderFrame.Parent = MainFrame
 	HeaderFrame.Active = true
 	HeaderFrame.AnchorPoint = Vector2.new(0.5, 0)
-	HeaderFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Third
+	HeaderFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Third
 	HeaderFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	HeaderFrame.BorderSizePixel = 0
 	HeaderFrame.ClipsDescendants = true
@@ -5647,7 +5647,7 @@ function centruz:CreateWindow(Config)
 	OuitlineFrame.Parent = HeaderFrame
 	OuitlineFrame.Active = true
 	OuitlineFrame.AnchorPoint = Vector2.new(0.5, 0)
-	OuitlineFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Third
+	OuitlineFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Third
 	OuitlineFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	OuitlineFrame.BorderSizePixel = 0
 	OuitlineFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
@@ -5657,15 +5657,15 @@ function centruz:CreateWindow(Config)
 	StrokeFrame.Name = "StrokeFrame"
 	StrokeFrame.Parent = HeaderFrame
 	StrokeFrame.AnchorPoint = Vector2.new(0.5, 1)
-	StrokeFrame.BackgroundColor3 = centruz.AccentColor
+	StrokeFrame.BackgroundColor3 = quintus.AccentColor
 	StrokeFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	StrokeFrame.BorderSizePixel = 0
 	StrokeFrame.Position = UDim2.new(0.5, 0, 1, 0)
 	StrokeFrame.Size = UDim2.new(1, 0, 0, 1)
 	StrokeFrame.ZIndex = 16
-	StrokeFrame.Visible = centruz.StrokeFrame
+	StrokeFrame.Visible = quintus.StrokeFrame
 
-	centruz:AddToRegisiteryColor(StrokeFrame, "BackgroundColor3")
+	quintus:AddToRegisiteryColor(StrokeFrame, "BackgroundColor3")
 
 	LogoImage.Name = "LogoImage"
 	LogoImage.Parent = HeaderFrame
@@ -5692,15 +5692,15 @@ function centruz:CreateWindow(Config)
 	LogoImage2.ZIndex = 16
 	LogoImage2.Image = getlogo("colors_part.png") --getlogo("colors_part.png")
 	LogoImage2.ScaleType = Enum.ScaleType.Fit
-	LogoImage2.ImageColor3 = centruz.AccentColor
+	LogoImage2.ImageColor3 = quintus.AccentColor
 
-	centruz:AddToRegisiteryColor(LogoImage2, "ImageColor3")
+	quintus:AddToRegisiteryColor(LogoImage2, "ImageColor3")
 
 	BottomFrame.Name = "BottomFrame"
 	BottomFrame.Parent = MainFrame
 	BottomFrame.Active = true
 	BottomFrame.AnchorPoint = Vector2.new(0.5, 1)
-	BottomFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Third
+	BottomFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Third
 	BottomFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	BottomFrame.BorderSizePixel = 0
 	BottomFrame.ClipsDescendants = true
@@ -5714,7 +5714,7 @@ function centruz:CreateWindow(Config)
 	OuitlineFrame_2.Parent = BottomFrame
 	OuitlineFrame_2.Active = true
 	OuitlineFrame_2.AnchorPoint = Vector2.new(0.5, 1)
-	OuitlineFrame_2.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Third
+	OuitlineFrame_2.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Third
 	OuitlineFrame_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	OuitlineFrame_2.BorderSizePixel = 0
 	OuitlineFrame_2.Position = UDim2.new(0.5, 0, 0.5, 0)
@@ -5724,15 +5724,15 @@ function centruz:CreateWindow(Config)
 	StrokeFrame_2.Name = "StrokeFrame"
 	StrokeFrame_2.Parent = BottomFrame
 	StrokeFrame_2.AnchorPoint = Vector2.new(0.5, 0)
-	StrokeFrame_2.BackgroundColor3 = centruz.AccentColor
+	StrokeFrame_2.BackgroundColor3 = quintus.AccentColor
 	StrokeFrame_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
 	StrokeFrame_2.BorderSizePixel = 0
 	StrokeFrame_2.Position = UDim2.new(0.5, 0, 0, 0)
 	StrokeFrame_2.Size = UDim2.new(1, 0, 0, 1)
 	StrokeFrame_2.ZIndex = 4
-	StrokeFrame_2.Visible = centruz.StrokeFrame
+	StrokeFrame_2.Visible = quintus.StrokeFrame
 
-	centruz:AddToRegisiteryColor(StrokeFrame_2, "BackgroundColor3")
+	quintus:AddToRegisiteryColor(StrokeFrame_2, "BackgroundColor3")
 
 	ScrollingFrame.Parent = BottomFrame
 	ScrollingFrame.Active = true
@@ -5775,12 +5775,12 @@ function centruz:CreateWindow(Config)
 	TabOverrideFrame.Size = UDim2.new(1, 0, 1, -86)
 
 	UIStroke.Parent = MainFrame
-	UIStroke.Transparency = (centruz.Stroke and 0) or 1
+	UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 	Window:SetRender(false)
 
 	function Window:AddTab(TabConfig)
-		TabConfig = centruz:ProcessParams(TabConfig, {
+		TabConfig = quintus:ProcessParams(TabConfig, {
 			Icon = "eye", --
 			Title = "Tab",
 			Mode = "Full", -- "Full": , "Normal":
@@ -5790,7 +5790,7 @@ function centruz:CreateWindow(Config)
 			.. TabConfig.Title
 			.. TabConfig.Icon
 		local Tab = {
-			Signal = centruz:CreateSignal(Window:IsFirstTab()),
+			Signal = quintus:CreateSignal(Window:IsFirstTab()),
 			Idx = Idx,
 		}
 
@@ -5800,15 +5800,15 @@ function centruz:CreateWindow(Config)
 		local Icon = Instance.new("TextLabel")
 		local Label = Instance.new("TextLabel")
 
-		TabBth.Name = centruz.RandomString()
+		TabBth.Name = quintus.RandomString()
 		TabBth.Parent = ScrollingFrame
-		TabBth.BackgroundColor3 = centruz.AccentColor
+		TabBth.BackgroundColor3 = quintus.AccentColor
 		TabBth.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		TabBth.BorderSizePixel = 0
 		TabBth.Size = UDim2.new(0, 50, 0, 37)
 		TabBth.ZIndex = 6 + 100
 
-		centruz:AddToRegisiteryColor(TabBth, "BackgroundColor3")
+		quintus:AddToRegisiteryColor(TabBth, "BackgroundColor3")
 
 		UICorner.Parent = TabBth
 
@@ -5822,12 +5822,12 @@ function centruz:CreateWindow(Config)
 		Icon.Position = UDim2.new(0.5, 0, 0.349999994, 0)
 		Icon.Size = UDim2.new(0, 20, 0, 20)
 		Icon.ZIndex = 8 + 100
-		Icon.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		Icon.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		Icon.TextScaled = true
 		Icon.TextSize = 14.000
 		Icon.TextWrapped = true
 
-		centruz:SetIconMode(Icon, TabConfig.Icon)
+		quintus:SetIconMode(Icon, TabConfig.Icon)
 
 		Label.Name = "Label"
 		Label.Parent = TabBth
@@ -5839,16 +5839,16 @@ function centruz:CreateWindow(Config)
 		Label.Position = UDim2.new(0.5, 0, 0.774999976, 0)
 		Label.Size = UDim2.new(1, 0, 0, 10)
 		Label.ZIndex = 6 + 100
-		Label.Font = centruz.CurrentFont.Bd
+		Label.Font = quintus.CurrentFont.Bd
 		Label.Text = TabConfig.Title
-		Label.TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text
+		Label.TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text
 		Label.TextSize = 11.000
 		Label.TextTransparency = 0.200
-		Label.Visible = centruz.ShowTabLabel
+		Label.Visible = quintus.ShowTabLabel
 	
-		centruz:AddToRegisiteryFont(Label, "Bd")
+		quintus:AddToRegisiteryFont(Label, "Bd")
 
-		table.insert(centruz.TabVerm, TabBth)
+		table.insert(quintus.TabVerm, TabBth)
 
 		-- UI --
 		local TabFrame = Instance.new("Frame")
@@ -5859,7 +5859,7 @@ function centruz:CreateWindow(Config)
 		local InerTabScrolling = Instance.new("ScrollingFrame")
 		local UIListLayout = Instance.new("UIListLayout")
 
-		TabFrame.Name = centruz.RandomString()
+		TabFrame.Name = quintus.RandomString()
 		TabFrame.Parent = TabOverrideFrame
 		TabFrame.AnchorPoint = Vector2.new(0.5, 0.5)
 		TabFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
@@ -5872,7 +5872,7 @@ function centruz:CreateWindow(Config)
 		InerTabFrame.Name = "InerTabFrame"
 		InerTabFrame.Parent = TabFrame
 		InerTabFrame.AnchorPoint = Vector2.new(0, 0.5)
-		InerTabFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Second
+		InerTabFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Second
 		InerTabFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		InerTabFrame.BorderSizePixel = 0
 		InerTabFrame.Position = UDim2.new(0, 0, 0.5, 0)
@@ -5897,13 +5897,13 @@ function centruz:CreateWindow(Config)
 		StrokeFrame.Name = "StrokeFrame"
 		StrokeFrame.Parent = InerTabFrame
 		StrokeFrame.AnchorPoint = Vector2.new(1, 0)
-		StrokeFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Third
+		StrokeFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Third
 		StrokeFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		StrokeFrame.BorderSizePixel = 0
 		StrokeFrame.Position = UDim2.new(1, 0, 0, 0)
 		StrokeFrame.Size = UDim2.new(0, 1, 1, 0)
 		StrokeFrame.ZIndex = 7
-		StrokeFrame.Visible = centruz.StrokeFrame
+		StrokeFrame.Visible = quintus.StrokeFrame
 
 		InerTabScrolling.Name = "InerTabScrolling"
 		InerTabScrolling.Parent = InerTabFrame
@@ -5924,11 +5924,11 @@ function centruz:CreateWindow(Config)
 		if TabConfig.Mode == "Full" then
 			InerTabFrame:Destroy()
 		else
-			centruz:Clean(UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(LPH_NO_VIRTUALIZE(function()
+			quintus:Clean(UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(LPH_NO_VIRTUALIZE(function()
 				InerTabScrolling.CanvasSize = UDim2.fromOffset(0, UIListLayout.AbsoluteContentSize.Y)
 			end)))
 
-			if Window.Size == centruz.WindowSizes.Default then
+			if Window.Size == quintus.WindowSizes.Default then
 				InerTabFrame.Size = UDim2.new(0, 200, 1, 0)
 			end
 		end
@@ -5951,7 +5951,7 @@ function centruz:CreateWindow(Config)
 			ScopeFrame.Position = UDim2.new(0, 140, 0.5, 2)
 			ScopeFrame.Size = UDim2.new(1, -140, 1, 0)
 
-			--[[if Window.Size == centruz.WindowSizes.Default then
+			--[[if Window.Size == quintus.WindowSizes.Default then
 				ScopeFrame.Position = UDim2.new(0, 200, 0.5, 0)
 				ScopeFrame.Size = UDim2.new(1, -200, 1, 0)
 			end]]
@@ -5994,11 +5994,11 @@ function centruz:CreateWindow(Config)
 			UIListLayout_2.SortOrder = Enum.SortOrder.LayoutOrder
 			UIListLayout_2.Padding = UDim.new(0, 10)
 
-			centruz:Clean(UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(LPH_NO_VIRTUALIZE(function()
+			quintus:Clean(UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(LPH_NO_VIRTUALIZE(function()
 				LeftSideFrame.CanvasSize = UDim2.fromOffset(0, UIListLayout.AbsoluteContentSize.Y + 10)
 			end)))
 
-			centruz:Clean(UIListLayout_2:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(LPH_NO_VIRTUALIZE(function()
+			quintus:Clean(UIListLayout_2:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(LPH_NO_VIRTUALIZE(function()
 				RightSideFrame.CanvasSize = UDim2.fromOffset(0, UIListLayout_2.AbsoluteContentSize.Y + 10)
 			end)))
 
@@ -6010,7 +6010,7 @@ function centruz:CreateWindow(Config)
 			return LeftSideFrame, RightSideFrame, ScopeFrame
 		end
 
-		centruz:Clean(TabBth:GetPropertyChangedSignal("BackgroundTransparency"):Connect(LPH_NO_VIRTUALIZE(function()
+		quintus:Clean(TabBth:GetPropertyChangedSignal("BackgroundTransparency"):Connect(LPH_NO_VIRTUALIZE(function()
 			if TabBth.BackgroundTransparency > 0.9 then
 				TabFrame.Visible = false
 				TabFrame.Parent = nil
@@ -6029,19 +6029,19 @@ function centruz:CreateWindow(Config)
 				task.wait()
 				if WOW_Count > 7 then
 					WOW_Boom = true
-					centruz:UpdateAccentColor(centruz.Rainbow, true)
+					quintus:UpdateAccentColor(quintus.Rainbow, true)
 				else
 					if WOW_Boom then
 						WOW_Boom = false
 						task.wait(0.3)
-						centruz:UpdateAccentColor(centruz.AccentColor)
+						quintus:UpdateAccentColor(quintus.AccentColor)
 						task.wait(0.1)
-						centruz:UpdateAccentColor(centruz.AccentColor)
+						quintus:UpdateAccentColor(quintus.AccentColor)
 						task.wait(0.1)
-						centruz:UpdateAccentColor(centruz.AccentColor)
+						quintus:UpdateAccentColor(quintus.AccentColor)
 					end
 				end
-			until centruz == nil or centruz.Stopped
+			until quintus == nil or quintus.Stopped
 		end)
 
 		function Tab:SetRender(value)
@@ -6052,16 +6052,16 @@ function centruz:CreateWindow(Config)
 			if value then
 				TabFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
 
-				centruz.PlayAnimate(TabBth, centruz.SlowyTween, {
+				quintus.PlayAnimate(TabBth, quintus.SlowyTween, {
 					BackgroundTransparency = 0,
 				})
 
-				centruz.PlayAnimate(Icon, centruz.ManualTween, {
+				quintus.PlayAnimate(Icon, quintus.ManualTween, {
 					TextTransparency = 0,
-					TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Third,
+					TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Third,
 				})
 
-				centruz.PlayAnimate(Icon, centruz.SlowyTween, {
+				quintus.PlayAnimate(Icon, quintus.SlowyTween, {
 					Rotation = Icon.Rotation + (360)
 				})
 				WOW_Count = 0--WOW_Count = WOW_Count + 1
@@ -6086,21 +6086,21 @@ function centruz:CreateWindow(Config)
 					end]]
 				end)]=]
 
-				centruz.PlayAnimate(Label, centruz.ManualTween, {
+				quintus.PlayAnimate(Label, quintus.ManualTween, {
 					TextTransparency = 0.200,
-					TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Third,
+					TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Third,
 				})
 
 				if TabConfig.Mode == "Normal" then
-					centruz.PlayAnimate(InerTabFrame, centruz.ManualTween, {
+					quintus.PlayAnimate(InerTabFrame, quintus.ManualTween, {
 						BackgroundTransparency = 0,
 					})
 
-					centruz.PlayAnimate(StrokeFrame, centruz.ManualTween, {
+					quintus.PlayAnimate(StrokeFrame, quintus.ManualTween, {
 						BackgroundTransparency = 0,
 					})
 
-					centruz.PlayAnimate(ShadowFrame, centruz.ManualTween, {
+					quintus.PlayAnimate(ShadowFrame, quintus.ManualTween, {
 						BackgroundTransparency = 0,
 					})
 				end
@@ -6115,30 +6115,30 @@ function centruz:CreateWindow(Config)
 					end
 				end
 			else
-				centruz.PlayAnimate(TabBth, centruz.SlowyTween, {
+				quintus.PlayAnimate(TabBth, quintus.SlowyTween, {
 					BackgroundTransparency = 1,
 				})
 
-				centruz.PlayAnimate(Icon, centruz.ManualTween, {
+				quintus.PlayAnimate(Icon, quintus.ManualTween, {
 					TextTransparency = 0.4,
-					TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text,
+					TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text,
 				})
 
-				centruz.PlayAnimate(Label, centruz.ManualTween, {
+				quintus.PlayAnimate(Label, quintus.ManualTween, {
 					TextTransparency = 0.5,
-					TextColor3 = centruz.ThemeColor[centruz.CurrentTheme].Text,
+					TextColor3 = quintus.ThemeColor[quintus.CurrentTheme].Text,
 				})
 
 				if TabConfig.Mode == "Normal" then
-					centruz.PlayAnimate(InerTabFrame, centruz.ManualTween, {
+					quintus.PlayAnimate(InerTabFrame, quintus.ManualTween, {
 						BackgroundTransparency = 1,
 					})
 
-					centruz.PlayAnimate(StrokeFrame, centruz.ManualTween, {
+					quintus.PlayAnimate(StrokeFrame, quintus.ManualTween, {
 						BackgroundTransparency = 1,
 					})
 
-					centruz.PlayAnimate(ShadowFrame, centruz.ManualTween, {
+					quintus.PlayAnimate(ShadowFrame, quintus.ManualTween, {
 						BackgroundTransparency = 1,
 					})
 				end
@@ -6155,7 +6155,7 @@ function centruz:CreateWindow(Config)
 
 		table.insert(Window.TabRegistry, Tab)
 
-		local Holder: ImageLabel = centruz:CreateInput(
+		local Holder: ImageLabel = quintus:CreateInput(
 			TabBth,
 			LPH_NO_VIRTUALIZE(function()
 				for i, v in next, Window.TabRegistry do
@@ -6170,34 +6170,34 @@ function centruz:CreateWindow(Config)
 		)
 
 		--[[local MouseLeave = LPH_NO_VIRTUALIZE(function()
-			centruz.PlayAnimate(Icon, centruz.ManualTween, {
+			quintus.PlayAnimate(Icon, quintus.ManualTween, {
 				Position = UDim2.fromScale(0.5, 0.35),
 			})
 
-			centruz.PlayAnimate(Label, centruz.ManualTween, {
+			quintus.PlayAnimate(Label, quintus.ManualTween, {
 				Position = UDim2.fromScale(0.5, 0.775),
 			})
 		end)
 
-		centruz:Clean(Holder.MouseEnter:Connect(LPH_NO_VIRTUALIZE(function()
+		quintus:Clean(Holder.MouseEnter:Connect(LPH_NO_VIRTUALIZE(function()
 			if not Tab.Signal:GetValue() then
-				centruz.PlayAnimate(Icon, centruz.ManualTween, {
+				quintus.PlayAnimate(Icon, quintus.ManualTween, {
 					Position = UDim2.fromScale(0.5, 0.325),
 				})
 
-				centruz.PlayAnimate(Label, centruz.ManualTween, {
+				quintus.PlayAnimate(Label, quintus.ManualTween, {
 					Position = UDim2.fromScale(0.5, 0.725),
 				})
 			else
 				MouseLeave()
 			end
 		end)))
-		centruz:Clean(Holder.MouseLeave:Connect(MouseLeave))]]
+		quintus:Clean(Holder.MouseLeave:Connect(MouseLeave))]]
 
 		if TabConfig.Mode == "Full" then
 			local LeftSideFrame, RightSideFrame, ScopeFrame = Tab:GenerateScope()
 
-			local Required = centruz:RegisiterTab(LeftSideFrame, RightSideFrame, Tab.Signal, ScopeFrame)
+			local Required = quintus:RegisiterTab(LeftSideFrame, RightSideFrame, Tab.Signal, ScopeFrame)
 
 			Tab.AddSection = Required.AddSection
 		else
@@ -6210,7 +6210,7 @@ function centruz:CreateWindow(Config)
 			end)
 
 			function Tab:AddInnerTab(InnerConfig)
-				InnerConfig = centruz:ProcessParams(InnerConfig, {
+				InnerConfig = quintus:ProcessParams(InnerConfig, {
 					Title = "Inner Tab",
 					Content = "Inner tab",
 					Blocked = false,
@@ -6224,7 +6224,7 @@ function centruz:CreateWindow(Config)
 
 				local InnerTabIdx = {
 					Idx = InnerTabId,
-					Signal = centruz:CreateSignal(Tab.Signal:GetValue()),
+					Signal = quintus:CreateSignal(Tab.Signal:GetValue()),
 					CloseSide = false,
 				}
 
@@ -6236,7 +6236,7 @@ function centruz:CreateWindow(Config)
 
 				InTabBth.Name = "InTabBth"
 				InTabBth.Parent = InerTabScrolling
-				InTabBth.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Second
+				InTabBth.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Second
 				InTabBth.BorderColor3 = Color3.fromRGB(0, 0, 0)
 				InTabBth.BorderSizePixel = 0
 				InTabBth.Size = UDim2.new(1, 0, 0, 40)
@@ -6245,7 +6245,7 @@ function centruz:CreateWindow(Config)
 				StrokeFrame.Name = "StrokeFrame"
 				StrokeFrame.Parent = InTabBth
 				StrokeFrame.AnchorPoint = Vector2.new(0, 0.5)
-				StrokeFrame.BackgroundColor3 = centruz.AccentColor
+				StrokeFrame.BackgroundColor3 = quintus.AccentColor
 				StrokeFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 				StrokeFrame.BorderSizePixel = 0
 				StrokeFrame.Position = UDim2.new(0, 4, 0.5, 0)
@@ -6256,7 +6256,7 @@ function centruz:CreateWindow(Config)
 				UICorner.Parent = StrokeFrame
 				UICorner.CornerRadius = UDim.new(1, 0)
 
-				centruz:AddToRegisiteryColor(StrokeFrame, "BackgroundColor3")
+				quintus:AddToRegisiteryColor(StrokeFrame, "BackgroundColor3")
 
 				MainLabel.Name = "MainLabel"
 				MainLabel.Parent = InTabBth
@@ -6267,14 +6267,14 @@ function centruz:CreateWindow(Config)
 				MainLabel.Position = UDim2.new(0, 7, 0.18, 0)
 				MainLabel.Size = UDim2.new(1, -5, 0, 15)
 				MainLabel.ZIndex = 12
-				MainLabel.Font = centruz.CurrentFont.Bd
+				MainLabel.Font = quintus.CurrentFont.Bd
 				MainLabel.Text = InnerConfig.Title
-				MainLabel.TextColor3 = (InnerConfig.Blocked and Color3.fromRGB(255, 74, 74)) or centruz.ThemeColor[centruz.CurrentTheme].Text
+				MainLabel.TextColor3 = (InnerConfig.Blocked and Color3.fromRGB(255, 74, 74)) or quintus.ThemeColor[quintus.CurrentTheme].Text
 				MainLabel.TextSize = 12.000
 				MainLabel.TextTransparency = 0.200
 				MainLabel.TextXAlignment = Enum.TextXAlignment.Left
 	
-				centruz:AddToRegisiteryFont(MainLabel, "Bd")
+				quintus:AddToRegisiteryFont(MainLabel, "Bd")
 
 				DescriptionLabel.Name = "DescriptionLabel"
 				DescriptionLabel.Parent = InTabBth
@@ -6286,26 +6286,26 @@ function centruz:CreateWindow(Config)
 				DescriptionLabel.Position = UDim2.new(0, 7, 1, -10)
 				DescriptionLabel.Size = UDim2.new(1, -5, 0, 7)
 				DescriptionLabel.ZIndex = 12
-				DescriptionLabel.Font = centruz.CurrentFont.Bd
+				DescriptionLabel.Font = quintus.CurrentFont.Bd
 				DescriptionLabel.Text = InnerConfig.Content
-				DescriptionLabel.TextColor3 = (InnerConfig.Blocked and Color3.fromRGB(255, 74, 74)) or centruz.ThemeColor[centruz.CurrentTheme].Text
+				DescriptionLabel.TextColor3 = (InnerConfig.Blocked and Color3.fromRGB(255, 74, 74)) or quintus.ThemeColor[quintus.CurrentTheme].Text
 				DescriptionLabel.TextSize = 10.000
 				DescriptionLabel.TextTransparency = 0.500
 				DescriptionLabel.TextXAlignment = Enum.TextXAlignment.Left
 	
-				centruz:AddToRegisiteryFont(DescriptionLabel, "Bd")
+				quintus:AddToRegisiteryFont(DescriptionLabel, "Bd")
 
 				if InnerConfig.Blocked then
-					centruz.PlayAnimate(InTabBth, centruz.ManualTween, {
+					quintus.PlayAnimate(InTabBth, quintus.ManualTween, {
 						BackgroundTransparency = 1,
 					})
 
-					centruz.PlayAnimate(DescriptionLabel, centruz.SlowyTween, {
+					quintus.PlayAnimate(DescriptionLabel, quintus.SlowyTween, {
 						TextTransparency = 0.8,
 						Position = UDim2.new(0, 5, 1, -10),
 					})
 
-					centruz.PlayAnimate(MainLabel, centruz.SlowyTween, {
+					quintus.PlayAnimate(MainLabel, quintus.SlowyTween, {
 						TextTransparency = 0.6,
 						Position = UDim2.new(0, 5, 0.18, 0),
 					})
@@ -6315,9 +6315,9 @@ function centruz:CreateWindow(Config)
 
 				local LeftSideFrame, RightSideFrame, ScopeFrame = Tab:GenerateScope(true)
 
-				local Required = centruz:RegisiterTab(LeftSideFrame, RightSideFrame, InnerTabIdx.Signal, ScopeFrame)
+				local Required = quintus:RegisiterTab(LeftSideFrame, RightSideFrame, InnerTabIdx.Signal, ScopeFrame)
 
-				centruz:Clean(StrokeFrame:GetPropertyChangedSignal("BackgroundTransparency"):Connect(LPH_NO_VIRTUALIZE(function()
+				quintus:Clean(StrokeFrame:GetPropertyChangedSignal("BackgroundTransparency"):Connect(LPH_NO_VIRTUALIZE(function()
 					if StrokeFrame.BackgroundTransparency > 0.9 then
 						ScopeFrame.Visible = false
 						ScopeFrame.Parent = nil
@@ -6332,40 +6332,40 @@ function centruz:CreateWindow(Config)
 
 					if Value then
 						StrokeFrame.BackgroundTransparency = 0
-						centruz.PlayAnimate(StrokeFrame, centruz.ManualTween, {
+						quintus.PlayAnimate(StrokeFrame, quintus.ManualTween, {
 							Size = UDim2.new(0, 3, 0.8, 0)
 						})
 
-						centruz.PlayAnimate(InTabBth, centruz.ManualTween, {
+						quintus.PlayAnimate(InTabBth, quintus.ManualTween, {
 							BackgroundTransparency = 0,
 						})
 
-						centruz.PlayAnimate(DescriptionLabel, centruz.SlowyTween, {
+						quintus.PlayAnimate(DescriptionLabel, quintus.SlowyTween, {
 							TextTransparency = 0.4,
 							Position = UDim2.new(0, 12, 1, -10),
 						})
 
-						centruz.PlayAnimate(MainLabel, centruz.SlowyTween, {
+						quintus.PlayAnimate(MainLabel, quintus.SlowyTween, {
 							TextTransparency = 0,
 							Position = UDim2.new(0, 12, 0.18, 0),
 						})
 					else
-						centruz.PlayAnimate(StrokeFrame, centruz.ManualTween, {
+						quintus.PlayAnimate(StrokeFrame, quintus.ManualTween, {
 							BackgroundTransparency = 1,
 							Size = UDim2.new(0, 3, 0, 0)
 						})
 
 
-						centruz.PlayAnimate(InTabBth, centruz.ManualTween, {
+						quintus.PlayAnimate(InTabBth, quintus.ManualTween, {
 							BackgroundTransparency = 1,
 						})
 
-						centruz.PlayAnimate(DescriptionLabel, centruz.SlowyTween, {
+						quintus.PlayAnimate(DescriptionLabel, quintus.SlowyTween, {
 							TextTransparency = 0.8,
 							Position = UDim2.new(0, 5, 1, -10),
 						})
 
-						centruz.PlayAnimate(MainLabel, centruz.SlowyTween, {
+						quintus.PlayAnimate(MainLabel, quintus.SlowyTween, {
 							TextTransparency = 0.6,
 							Position = UDim2.new(0, 5, 0.18, 0),
 						})
@@ -6380,19 +6380,19 @@ function centruz:CreateWindow(Config)
 
 						InnerTabIdx:SetValue(InnerTabIdx.Signal:GetValue())
 					else
-						centruz.PlayAnimate(StrokeFrame, centruz.ManualTween, {
+						quintus.PlayAnimate(StrokeFrame, quintus.ManualTween, {
 							BackgroundTransparency = 1,
 						})
 
-						centruz.PlayAnimate(InTabBth, centruz.ManualTween, {
+						quintus.PlayAnimate(InTabBth, quintus.ManualTween, {
 							BackgroundTransparency = 1,
 						})
 
-						centruz.PlayAnimate(DescriptionLabel, centruz.ManualTween, {
+						quintus.PlayAnimate(DescriptionLabel, quintus.ManualTween, {
 							TextTransparency = 1,
 						})
 
-						centruz.PlayAnimate(MainLabel, centruz.ManualTween, {
+						quintus.PlayAnimate(MainLabel, quintus.ManualTween, {
 							TextTransparency = 1,
 						})
 
@@ -6406,7 +6406,7 @@ function centruz:CreateWindow(Config)
 
 				table.insert(Tab.InnerTab, InnerTabIdx)
 
-				local InputHolder = centruz:CreateInput(
+				local InputHolder = quintus:CreateInput(
 					InTabBth,
 					LPH_NO_VIRTUALIZE(function()
 						for i, v in next, Tab.InnerTab do
@@ -6496,7 +6496,7 @@ function centruz:CreateWindow(Config)
 
 		infoSection:AddLabel("Key: " .. (getgenv().script_key or "(.Not Found)"))
 		srcSection:AddLabel("This product was made by Alchemy Team\nModification of the script, including attempting to bypass or crack the script for any reason is not allowed.\n\nCopyright © 2023-2026 Alchemy Hub. All rights reserved.", true)
-		srcSection:AddLabel("(centruz: " .. i__version .. ")", true)
+		srcSection:AddLabel("(Quintus: " .. i__version .. ")", true)
 	end
 
 	do
@@ -6597,15 +6597,15 @@ function centruz:CreateWindow(Config)
 			end
 		end
 
-		centruz.AddGlobalFlags(serverSection:AddButton("Hop Server (New Server)", function()
+		quintus.AddGlobalFlags(serverSection:AddButton("Hop Server (New Server)", function()
 			hopServer('Asc')
 		end, true))
 
-		centruz.AddGlobalFlags(serverSection:AddButton("Hop Server (Old Server)", function()
+		quintus.AddGlobalFlags(serverSection:AddButton("Hop Server (Old Server)", function()
 			hopServer('Desc')
 		end, true))
 
-		centruz.AddGlobalFlags(serverSection:AddButton("Rejoin Server", function()
+		quintus.AddGlobalFlags(serverSection:AddButton("Rejoin Server", function()
 			TeleportService:Teleport(game.PlaceId, LocalPlayer)
 		end, true))
 
@@ -6653,7 +6653,7 @@ function centruz:CreateWindow(Config)
 		end
 		
 		local JobId = ""
-		centruz.AddGlobalFlags(serverSection:AddTextbox(nil, {
+		quintus.AddGlobalFlags(serverSection:AddTextbox(nil, {
 			Title = "JobId",
 			Placeholder = "Paste JobId here...",
 			Numeric = false,
@@ -6662,13 +6662,13 @@ function centruz:CreateWindow(Config)
 			end
 		}))
 		
-		centruz.AddGlobalFlags(serverSection:AddButton("Join Server JobId", function()
+		quintus.AddGlobalFlags(serverSection:AddButton("Join Server JobId", function()
 			pcall(function(...)
 				TeleportService:TeleportToPlaceInstance(game.PlaceId, JobId:find("alchemy") and Decode(JobId) or JobId, LocalPlayer)
 			end)
 		end, true))
 		
-		centruz.AddGlobalFlags(serverSection:AddButton("Copy JobId", function()
+		quintus.AddGlobalFlags(serverSection:AddButton("Copy JobId", function()
 			setclipboard(Encode(game.JobId))
 		end, true))
 	end
@@ -6692,15 +6692,15 @@ function centruz:CreateWindow(Config)
 		Window:SetRender(true)
 	end
 
-	centruz:Clean(UserInputService.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(Input, ProcessEvent)
+	quintus:Clean(UserInputService.InputBegan:Connect(LPH_NO_VIRTUALIZE(function(Input, ProcessEvent)
 		if not ProcessEvent then
-			if Input.KeyCode == centruz.Keybind or Input.KeyCode.Name == centruz.Keybind then
+			if Input.KeyCode == quintus.Keybind or Input.KeyCode.Name == quintus.Keybind then
 				Window:ToggleRender()
 			end
 		end
 	end)))
 
-	if centruz.IsMobile then
+	if quintus.IsMobile then
 		
 		--[[local MobileBthFrame = Instance.new("Frame")
 		local UIStroke = Instance.new("UIStroke")
@@ -6708,18 +6708,18 @@ function centruz:CreateWindow(Config)
 		local ImageLabel = Instance.new("ImageLabel")
 
 		MobileBthFrame.Name = "MobileBthFrame"
-		MobileBthFrame.Parent = centruz.ScreenGui
+		MobileBthFrame.Parent = quintus.ScreenGui
 		MobileBthFrame.AnchorPoint = Vector2.new(1, 1)
-		MobileBthFrame.BackgroundColor3 = centruz.ThemeColor[centruz.CurrentTheme].Second
+		MobileBthFrame.BackgroundColor3 = quintus.ThemeColor[quintus.CurrentTheme].Second
 		MobileBthFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		MobileBthFrame.BorderSizePixel = 0
 		MobileBthFrame.Position = UDim2.new(1, -5, 1, -5)
 		MobileBthFrame.Size = UDim2.new(0, 40, 0, 25)
 		MobileBthFrame.ZIndex = 88
 
-		UIStroke.Color = centruz.ThemeColor[centruz.CurrentTheme].Third
+		UIStroke.Color = quintus.ThemeColor[quintus.CurrentTheme].Third
 		UIStroke.Parent = MobileBthFrame
-		UIStroke.Transparency = (centruz.Stroke and 0) or 1
+		UIStroke.Transparency = (quintus.Stroke and 0) or 1
 
 		UICorner.Parent = MobileBthFrame
 
@@ -6735,7 +6735,7 @@ function centruz:CreateWindow(Config)
 		ImageLabel.Image = "rbxasset://textures/ui/dialog_tail@2x.png"
 		ImageLabel.ScaleType = Enum.ScaleType.Fit]]
 
-		centruz:CreateInput(
+		quintus:CreateInput(
 			GlobalWatermark.Frame,
 			LPH_NO_VIRTUALIZE(function()
 				Window:ToggleRender()
@@ -6786,7 +6786,7 @@ end
 
 local b = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/" -- You will need this for encoding/decoding
 -- encoding
-centruz.Base64Encode = LPH_NO_VIRTUALIZE(function(data)
+quintus.Base64Encode = LPH_NO_VIRTUALIZE(function(data)
 	return (
 		(data:gsub(".", function(x)
 			local r, b = "", x:byte()
@@ -6808,7 +6808,7 @@ centruz.Base64Encode = LPH_NO_VIRTUALIZE(function(data)
 end)
 
 -- decoding
-centruz.Base64Decode = LPH_NO_VIRTUALIZE(function(data)
+quintus.Base64Decode = LPH_NO_VIRTUALIZE(function(data)
 	data = string.gsub(data, "[^" .. b .. "=]", "")
 	return (
 		data:gsub(".", function(x)
@@ -6833,7 +6833,7 @@ centruz.Base64Decode = LPH_NO_VIRTUALIZE(function(data)
 	)
 end)
 
-function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, ForceConfig: string)
+function quintus:CreateConfig(Section, Directory: string, AutoSave: boolean, ForceConfig: string)
 	local Configuration = {}
 
 	if ForceConfig then
@@ -6841,9 +6841,9 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 			local htp = HttpService:JSONDecode(Data)
 
 			for i, v in next, htp do
-				if centruz.Flags[i] then
+				if quintus.Flags[i] then
 					task.spawn(LPH_NO_VIRTUALIZE(function()
-						centruz.Flags[i]:SetValue(v)
+						quintus.Flags[i]:SetValue(v)
 					end))
 				end
 			end
@@ -6884,7 +6884,7 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 	function Configuration:GetData(save_performance)
 		local flag = {}
 
-		for FlagIdx, Element in next, centruz.Flags do
+		for FlagIdx, Element in next, quintus.Flags do
 			if Element.GetValue then
 				if save_performance then
 					task.wait()
@@ -6906,7 +6906,7 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 			end
 		end
 
-		return centruz.Base64Encode(Encryption.new(HttpService:JSONEncode(flag)))
+		return quintus.Base64Encode(Encryption.new(HttpService:JSONEncode(flag)))
 	end
 
 	Configuration.BeautifyJSON = function(data, indentLevel)
@@ -6972,7 +6972,7 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 	function Configuration:GetRawData(isTable, save_performance)
 		local flag = {}
 
-		for FlagIdx, Element in next, centruz.Flags do
+		for FlagIdx, Element in next, quintus.Flags do
 			if Element.GetValue then
 				if save_performance then
 					task.wait()
@@ -6986,19 +6986,19 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 			end
 		end
 
-		if isTable then return centruz.TableToString(flag) end
+		if isTable then return quintus.TableToString(flag) end
 		return Configuration.BeautifyJSON(flag)
 	end
 
 	function Configuration:Load(Data: string)
-		local decoded = centruz.Base64Decode(Data)
+		local decoded = quintus.Base64Decode(Data)
 		local reversed = Encryption.reverse(decoded)
 		local htp = HttpService:JSONDecode(reversed)
 
 		for i, v in next, htp do
-			if centruz.Flags[v.Idx] then
+			if quintus.Flags[v.Idx] then
 				task.spawn(LPH_NO_VIRTUALIZE(function()
-					centruz.Flags[v.Idx]:SetValue(v.Value)
+					quintus.Flags[v.Idx]:SetValue(v.Value)
 				end))
 			end
 		end
@@ -7059,7 +7059,7 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 			end
 			
 		end),
-	});centruz.AddGlobalFlags(DropdownList)
+	});quintus.AddGlobalFlags(DropdownList)
 
 	--[[Section:AddButton(
 		"Load",
@@ -7083,7 +7083,7 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 					writefile(Directory .. "/" .. tostring(ConfigSelected), data)
 					Cooldown = os.clock()
 				end
-			until centruz == nil or centruz.Stopped
+			until quintus == nil or quintus.Stopped
 		end))
 
 		--[[if not getcallbackvalue(game, "OnClose") then
@@ -7093,7 +7093,7 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 			end
 		end]]
 
-		centruz:Clean(LocalPlayer.OnTeleport:Connect(function(State)
+		quintus:Clean(LocalPlayer.OnTeleport:Connect(function(State)
 			if State == Enum.TeleportState.Started then
 				local data = Configuration:GetData()
 				writefile(Directory .. "/" .. tostring(ConfigSelected), data)
@@ -7124,9 +7124,9 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 		Callback = LPH_NO_VIRTUALIZE(function(v)
 			ConfigName = v
 		end),
-	});centruz.AddGlobalFlags(txtbox)
+	});quintus.AddGlobalFlags(txtbox)
 
-	centruz.AddGlobalFlags(Section:AddButton(
+	quintus.AddGlobalFlags(Section:AddButton(
 		"Create",
 		LPH_NO_VIRTUALIZE(function()
 			local data = Configuration:GetData()
@@ -7157,7 +7157,7 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 		end
 	end))
 
-	centruz.AddGlobalFlags(Section:AddButton(
+	quintus.AddGlobalFlags(Section:AddButton(
 		"Reset/Delete Workspace",
 		LPH_NO_VIRTUALIZE(function()
 			if isfolder("alchemy") then
@@ -7168,7 +7168,7 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 		end), true
 	))
 
-	centruz.AddGlobalFlags(Section:AddButton(
+	quintus.AddGlobalFlags(Section:AddButton(
 		"Copy Force Config",
 		LPH_NO_VIRTUALIZE(function()
 			local rawData = Configuration:GetRawData(true)
@@ -7203,14 +7203,14 @@ function centruz:CreateConfig(Section, Directory: string, AutoSave: boolean, For
 	return Configuration
 end
 
-function centruz:LanguageSetting(Section, Languages, GameName)
+function quintus:LanguageSetting(Section, Languages, GameName)
 	local mainFolder = "alchemy"
 	if not isfolder(mainFolder) then
 		makefolder(mainFolder)
 	end
 
 	if not isfile(mainFolder .. "/language.txt") then
-		writefile(mainFolder .. "/language.txt", centruz.Language)
+		writefile(mainFolder .. "/language.txt", quintus.Language)
 	end
 
 	local SavedLanguageData = LPH_NO_VIRTUALIZE(function(data)
@@ -7220,32 +7220,32 @@ function centruz:LanguageSetting(Section, Languages, GameName)
 	local drop = Section:AddDropdown(nil, {
 		Title = "Select Language",
 		Values = Languages,
-		Default = centruz.Language,
+		Default = quintus.Language,
 		Multi = false,
 		Callback = LPH_NO_VIRTUALIZE(function(v)
-			centruz.Language = v
-			pcall(function() centruz:UpdateLanguage(GameName) end)
-			pcall(function() centruz:UpdateLanguageGlobal() end)
+			quintus.Language = v
+			pcall(function() quintus:UpdateLanguage(GameName) end)
+			pcall(function() quintus:UpdateLanguageGlobal() end)
 			
 			SavedLanguageData(v)
 		end),
-	});centruz.AddGlobalFlags(drop)
+	});quintus.AddGlobalFlags(drop)
 	
 	drop:SetValue(readfile(mainFolder .. "/language.txt"))
 end
 
-function centruz:BackgroundSetting(Section, Languages, GameName)
+function quintus:BackgroundSetting(Section, Languages, GameName)
 	local mainFolder = "alchemy"
 	if not isfolder(mainFolder) then
 		makefolder(mainFolder)
 	end
 
 	if not isfile(mainFolder .. "/bg-opacity.txt") then
-		writefile(mainFolder .. "/bg-opacity.txt", tostring(centruz.BackgroundOpacity * 100))
+		writefile(mainFolder .. "/bg-opacity.txt", tostring(quintus.BackgroundOpacity * 100))
 	end
 
 	if not isfile(mainFolder .. "/bg-visible.txt") then
-		writefile(mainFolder .. "/bg-visible.txt", tostring(centruz.BackgroundVisible))
+		writefile(mainFolder .. "/bg-visible.txt", tostring(quintus.BackgroundVisible))
 	end
 
 	local SavedBgData = LPH_NO_VIRTUALIZE(function(types, data)
@@ -7266,41 +7266,41 @@ function centruz:BackgroundSetting(Section, Languages, GameName)
 			SavedBgData("opacity", tostring(val))
 
 			local real_val = tonumber(val) / 100
-			centruz.BackgroundOpacity = real_val
-			centruz.BackgroundImage.ImageTransparency = centruz.BackgroundOpacity
+			quintus.BackgroundOpacity = real_val
+			quintus.BackgroundImage.ImageTransparency = quintus.BackgroundOpacity
 		else 
 			SavedBgData("visible", tostring(val))
 
-			centruz.BackgroundVisible = val
+			quintus.BackgroundVisible = val
 
 			if isfile(mainFolder .. "/BACKGROUND_IMAGE_YOU_CAN_REPLACE_HERE.png") then
-				centruz.BackgroundImage.Visible = centruz.BackgroundVisible
-				pcall(function() centruz.BackgroundImage.Image = getcustomasset(mainFolder .. "/BACKGROUND_IMAGE_YOU_CAN_REPLACE_HERE.png") end)
+				quintus.BackgroundImage.Visible = quintus.BackgroundVisible
+				pcall(function() quintus.BackgroundImage.Image = getcustomasset(mainFolder .. "/BACKGROUND_IMAGE_YOU_CAN_REPLACE_HERE.png") end)
 			else
-				centruz.BackgroundImage.Visible = false
+				quintus.BackgroundImage.Visible = false
 			end
 		end
 	end)
 	
-	centruz.AddGlobalFlags(Section:AddToggle(nil,{
+	quintus.AddGlobalFlags(Section:AddToggle(nil,{
 		Title = "Enable Background",
 		Default = current.visible,
 		Callback = FullCallback;
 	}))
 
-	centruz.AddGlobalFlags(Section:AddTextbox(nil,{
+	quintus.AddGlobalFlags(Section:AddTextbox(nil,{
 		Title = "Background URL",
 		---Default = "Hello, World",
 		Placeholder = "https://... (.png/.jpg)",
 		Numeric = false,
 		Callback = function(val)
-			centruz.BackgroundID = val
+			quintus.BackgroundID = val
 			writefile(mainFolder .. "/BACKGROUND_IMAGE_YOU_CAN_REPLACE_HERE.png", game:HttpGet(val))
-			FullCallback(centruz.BackgroundVisible)
+			FullCallback(quintus.BackgroundVisible)
 		end
 	}))
 
-	--[[centruz.AddGlobalFlags(Section:AddSlider(nil, {
+	--[[quintus.AddGlobalFlags(Section:AddSlider(nil, {
         Title = "Background Opacity",
         Min = 1,
         Max = 100,
@@ -7317,7 +7317,7 @@ function centruz:BackgroundSetting(Section, Languages, GameName)
     end)
 end
 
-function centruz:CreateUiSetting(Section)
+function quintus:CreateUiSetting(Section)
 	local mainFolder = "alchemy"
 	if not isfolder(mainFolder) then
 		makefolder(mainFolder)
@@ -7325,7 +7325,7 @@ function centruz:CreateUiSetting(Section)
 	
 	local ParseColor = LPH_NO_VIRTUALIZE(function(val)
 		if not val then
-			return centruz.ThemeColor[centruz.CurrentTheme].Text
+			return quintus.ThemeColor[quintus.CurrentTheme].Text
 		end
 
 		if typeof(val) == "Color3" then
@@ -7340,7 +7340,7 @@ function centruz:CreateUiSetting(Section)
 			end
 		end
 
-		return centruz.ThemeColor[centruz.CurrentTheme].Text
+		return quintus.ThemeColor[quintus.CurrentTheme].Text
 	end)
 
 	local HexColor = LPH_NO_VIRTUALIZE(function(val)
@@ -7368,7 +7368,7 @@ function centruz:CreateUiSetting(Section)
 	end)
 
 	if not isfile(mainFolder .. "/accentcolor.txt") then
-		writefile(mainFolder .. "/accentcolor.txt", HexColor(centruz.AccentColor))
+		writefile(mainFolder .. "/accentcolor.txt", HexColor(quintus.AccentColor))
 	end
 
 	if not isfile(mainFolder .. "/keyswitch.txt") then
@@ -7426,34 +7426,34 @@ function centruz:CreateUiSetting(Section)
     local FullCallback = LPH_NO_VIRTUALIZE(function(val)
 		if typeof(val) == "Color3" or (typeof(val) == "string" and string.find(val, "#")) then
 			SavedUiData("color", val)
-			centruz:UpdateAccentColor(ParseColor(val))
+			quintus:UpdateAccentColor(ParseColor(val))
 		elseif typeof(val) == "number" then
 			SavedUiData("size", val)
-			if centruz.MainFrame then
+			if quintus.MainFrame then
 				local val = ((val < 1) and 1) or val
 				local real_val = ((val - 1) / 100) + 1
-				centruz.RealSize = UDim2.new(0, (centruz.SizeX * real_val), 0, (centruz.SizeY * real_val))
-				centruz.MainFrame.Size = centruz.RealSize
+				quintus.RealSize = UDim2.new(0, (quintus.SizeX * real_val), 0, (quintus.SizeY * real_val))
+				quintus.MainFrame.Size = quintus.RealSize
 			end
 		elseif typeof(val) == "boolean" then
 			SavedUiData("motion", val)
-			centruz:UpdateMotion(val)
+			quintus:UpdateMotion(val)
 		elseif typeof(val) == "table" then
 			SavedUiData("tablabel", val[1])
-			centruz.ShowTabLabel = val[1]
-			centruz:UpdateShowTabLabel()
+			quintus.ShowTabLabel = val[1]
+			quintus:UpdateShowTabLabel()
 		elseif typeof(val) == "string" and string.find(val, "!!!") then
 			SavedUiData("watermark", loadstring("return " .. string.gsub(val, "!!!", ""))())
-			centruz.WatermarkShow = loadstring("return not " .. string.gsub(val, "!!!", ""))()
-			if not(centruz.isPremium) then centruz.WatermarkShow = true end
-			GlobalWatermark.Enabled = centruz.WatermarkShow
-			task.delay(0.5, function() GlobalWatermark.Enabled = centruz.WatermarkShow end)
+			quintus.WatermarkShow = loadstring("return not " .. string.gsub(val, "!!!", ""))()
+			if not(quintus.isPremium) then quintus.WatermarkShow = true end
+			GlobalWatermark.Enabled = quintus.WatermarkShow
+			task.delay(0.5, function() GlobalWatermark.Enabled = quintus.WatermarkShow end)
 		elseif typeof(val) == "string" and string.find(val, "font_") then
 			SavedUiData("font", val)
-			centruz:UpdateFont(string.gsub(val, "font_", ""))
+			quintus:UpdateFont(string.gsub(val, "font_", ""))
 		else 
 			SavedUiData("key", val)
-			centruz.Keybind = val;
+			quintus.Keybind = val;
 		end
 	end)
 
@@ -7465,19 +7465,19 @@ function centruz:CreateUiSetting(Section)
 			'MouseRight'
 		},
 		Callback = FullCallback,
-	});centruz.AddGlobalFlags(meKey)
+	});quintus.AddGlobalFlags(meKey)
 
 	local meColor = Section:AddColorPicker(nil,{
 		Title = "Accent Color",
 		Default = current.color,
 		Callback = FullCallback;
-	});centruz.AddGlobalFlags(meColor)
+	});quintus.AddGlobalFlags(meColor)
 
 	local meMotion = Section:AddToggle(nil,{
 		Title = "Reduced Motion",
 		Default = current.motion,
 		Callback = FullCallback;
-	});centruz.AddGlobalFlags(meMotion)
+	});quintus.AddGlobalFlags(meMotion)
 
 	local meTLabel = Section:AddToggle(nil,{
 		Title = "Show Tab Infomation",
@@ -7485,7 +7485,7 @@ function centruz:CreateUiSetting(Section)
 		Callback = function(cc)
 			FullCallback({cc})
 		end;
-	});centruz.AddGlobalFlags(meTLabel)
+	});quintus.AddGlobalFlags(meTLabel)
 
 	local meSize = Section:AddSlider(nil, {
         Title = "UI Size",
@@ -7495,24 +7495,24 @@ function centruz:CreateUiSetting(Section)
         Rounding = 0,
         Type = "x",
 		Callback = FullCallback;
-    });centruz.AddGlobalFlags(meSize)
+    });quintus.AddGlobalFlags(meSize)
 
 	local meWatermark = {SetValue = function() end}
-	if centruz.isPremium then
+	if quintus.isPremium then
 		meWatermark = Section:AddToggle(nil,{
 			Title = "Hide Watermark",
 			Default = current.watermark,
 			Callback = function(cc)
 				FullCallback("!!!" .. tostring(cc))
 			end;
-		});centruz.AddGlobalFlags(meWatermark)
+		});quintus.AddGlobalFlags(meWatermark)
 	end
 
 	local meFont = Section:AddDropdown(nil, {
 		Title = "Select Font",
 		Values = (function()
 			local real_font = {"Gotham"}
-			for i, v in pairs(centruz.AllFont) do
+			for i, v in pairs(quintus.AllFont) do
 				if not(i == "Gotham") then
 					table.insert(real_font, i)
 				end
@@ -7525,7 +7525,7 @@ function centruz:CreateUiSetting(Section)
 		Callback = function(cc)
 			FullCallback("font_" .. tostring(cc))
 		end;
-	});centruz.AddGlobalFlags(meFont)
+	});quintus.AddGlobalFlags(meFont)
 
     pcall(function()
         for i, value in pairs(current) do
@@ -7536,7 +7536,7 @@ function centruz:CreateUiSetting(Section)
         end
     end)
 
-    centruz.AddGlobalFlags(Section:AddButton(
+    quintus.AddGlobalFlags(Section:AddButton(
 		"Reset UI Setting",
 		LPH_NO_VIRTUALIZE(function()
 			pcall(function()
@@ -7559,7 +7559,7 @@ function centruz:CreateUiSetting(Section)
 	))
 
 	local StartDialog = false
-    centruz.AddGlobalFlags(Section:AddButton("Unload Script", function()
+    quintus.AddGlobalFlags(Section:AddButton("Unload Script", function()
         if not StartDialog then
             StartDialog = true
             GlobalNotify.new({
@@ -7571,7 +7571,7 @@ function centruz:CreateUiSetting(Section)
                     {
                         Title = "Continue",
                         Callback = function()
-                            centruz:Stop()
+                            quintus:Stop()
                             getgenv().run_time = nil
                         end,
                     },
@@ -7603,7 +7603,7 @@ local getName = function()
     return nil
 end
 
-function centruz:CreateServerList(Window)
+function quintus:CreateServerList(Window)
 	local allCurrentServer = {}
 	local thisTab = Window:AddTab({
         Icon = "chart-three-vertical-bars-bold",
@@ -7628,10 +7628,10 @@ function centruz:CreateServerList(Window)
         Default = 25,
         Rounding = 0,
         Type = "sec",
-    });centruz.AddGlobalFlags(refreshDelay)
+    });quintus.AddGlobalFlags(refreshDelay)
 
 	local searchServer = ""
-	centruz.AddGlobalFlags(ServerSettingSection:AddTextbox("SERVER_searchserver",{
+	quintus.AddGlobalFlags(ServerSettingSection:AddTextbox("SERVER_searchserver",{
 		Title = "Search Server",
 		---Default = "Hello, World",
 		Placeholder = "Find something?",
@@ -7647,7 +7647,7 @@ function centruz:CreateServerList(Window)
         Default = 100,
         Rounding = 0,
         Type = "x",
-    });centruz.AddGlobalFlags(maxServer)
+    });quintus.AddGlobalFlags(maxServer)
 
 
 	local serverFeature = {}
@@ -7715,7 +7715,7 @@ function centruz:CreateServerList(Window)
 
 		if ServerImage then
 			if string.find(ServerImage, "http") then
-				local fileimage = "alchemy/assetcollecter/" .. centruz.Base64Encode(ServerImage) .. "_00.png"
+				local fileimage = "alchemy/assetcollecter/" .. quintus.Base64Encode(ServerImage) .. "_00.png"
 				if isfile(fileimage) then
 					ServerImage = getcustomasset(fileimage)
 				else
@@ -7761,7 +7761,7 @@ function centruz:CreateServerList(Window)
 
 	local lastRefresh = tick() + 5
 	local refreshbutton = {SetText = function() end}
-	refreshbutton = centruz.AddGlobalFlags(ServerControlSection:AddButton("Start Find Server", function()
+	refreshbutton = quintus.AddGlobalFlags(ServerControlSection:AddButton("Start Find Server", function()
 		if lastRefresh > tick() then return end
 		lastRefresh = tick() + 5
 
@@ -7791,7 +7791,7 @@ function centruz:CreateServerList(Window)
 					serverFeature.Refresh(maxServ)
 				end
 			end, warn)
-		until centruz == nil or centruz.Stopped
+		until quintus == nil or quintus.Stopped
 	end)
 
 	lastSearch = ""
@@ -7817,13 +7817,13 @@ function centruz:CreateServerList(Window)
 					end
 				end
 			end, warn)
-		until centruz == nil or centruz.Stopped
+		until quintus == nil or quintus.Stopped
 	end)
 	
 	return serverFeature
 end
 
-function centruz:CreatePlugin(Window)
+function quintus:CreatePlugin(Window)
 	if not isfolder("alchemy") then
 		makefolder("alchemy")
 	end
@@ -7939,9 +7939,9 @@ function centruz:CreatePlugin(Window)
 	return pluginSystem
 end
 
-function centruz:Notification() return GlobalNotify end
+function quintus:Notification() return GlobalNotify end
 
-centruz.colored = function(func, message , color)
+quintus.colored = function(func, message , color)
     local codeName = tostring(tostring(os.clock()))
     fullmessage = codeName .. " string: \n" .. message
 
@@ -7957,10 +7957,10 @@ centruz.colored = function(func, message , color)
     func(fullmessage)
 end
 
-if centruz.IsMobile then
-	centruz.colored(print, [[
+if quintus.IsMobile then
+	quintus.colored(print, [[
 
-centruz USER-INTERFACE
+QUINTUS USER-INTERFACE
 
 This was originally made by Alchemy Team ( discord.gg/alchemyhub )
 Modification of the script, including attempting to 
@@ -7968,9 +7968,11 @@ bypass or crack the script for any reason is not allowed.
 
 Copyright © 2023-2026 Alchemy Hub. All rights reserved
 
+Interface used by Alchemy XYZ
+
 ]], {0, 255, 132})
 else
-	centruz.colored(print, [[
+	quintus.colored(print, [[
 
                                                                                                     
                              ##                                   ##                                
@@ -8008,7 +8010,7 @@ else
                +++                                                                ++*#              
                                                                                                      
 
-                                      CENTRUZ USER-INTERFACE
+                                      QUINTUS USER-INTERFACE
 
                       This was originally made by Alchemy Team ( discord.gg/alchemyhub )
                         Modification of the script, including attempting to 
@@ -8016,7 +8018,9 @@ else
 
                       Copyright © 2023-2026 Alchemy Hub. All rights reserved.
 
+                                 Interface used by Alchemy XYZ
+
 ]], {0, 255, 132})
 end
 
-return centruz
+return quintus
